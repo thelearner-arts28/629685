@@ -295,6 +295,8 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   <div class="mbox">
     <label for="mtitle">মেমোর নাম বা শিরোনাম</label>
     <input id="mtitle" type="text" maxlength="40" placeholder="হিসাবের খাতা">
+    <label for="mlogo" style="margin-top:10px">মাঝখানের লোগোর নাম (খালি রাখলে লোগো থাকবে না)</label>
+    <input id="mlogo" type="text" maxlength="14" placeholder="নাজমুল">
     <label for="msig" style="margin-top:10px">সিগনেচার</label>
     <select id="msig"><option value="en">ইংরেজি — NAZMUL</option><option value="bn">আমার সিগনেচার (আঁকা বা ছবি)</option><option value="none">সিগনেচার ছাড়া</option></select>
     <button class="btn alt" id="sigEdit" type="button" style="margin-top:8px">সিগনেচার বদলান (আঁকুন বা ছবি দিন)</button>
@@ -1156,6 +1158,26 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   function palette4(x){return x.debt?{a:"#6d28d9",b:"#ec4899",t:"#f5f3ff"}:x.type==="inc"?{a:"#047857",b:"#22c55e",t:"#ecfdf5"}:{a:"#e11d48",b:"#f97316",t:"#fff1f2"};}
   function flower(c,cx,cy,r,col){c.fillStyle=col;for(var i=0;i<8;i++){var a=i*Math.PI/4;c.beginPath();c.arc(cx+Math.cos(a)*r*0.62,cy+Math.sin(a)*r*0.62,r*0.38,0,7);c.fill();}c.beginPath();c.arc(cx,cy,r*0.3,0,7);c.fill();}
   function burst(c,cx,cy,r1,r2,n){c.beginPath();for(var i=0;i<n*2;i++){var a=i*Math.PI/n,r=i%2?r1:r2;c.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}c.closePath();}
+  function logoMark(ctx,cx,cy,r,col,name){
+    ctx.save();ctx.translate(cx,cy);ctx.fillStyle=col;ctx.strokeStyle=col;
+    var i,a;
+    for(i=0;i<28;i++){a=i*2*Math.PI/28;ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r,r*0.075,0,7);ctx.fill();}
+    ctx.lineWidth=r*0.035;ctx.beginPath();ctx.arc(0,0,r*0.9,0,7);ctx.stroke();
+    ctx.lineWidth=r*0.025;ctx.setLineDash([r*0.06,r*0.05]);ctx.beginPath();ctx.arc(0,0,r*0.8,0,7);ctx.stroke();ctx.setLineDash([]);
+    for(i=0;i<16;i++){a=i*Math.PI/8;ctx.save();ctx.translate(Math.cos(a)*r*0.66,Math.sin(a)*r*0.66);ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,0,r*0.085,r*0.035,0,0,7);ctx.fill();ctx.restore();}
+    ctx.textAlign="center";ctx.textBaseline="alphabetic";
+    var fs=r*0.56;ctx.font='400 '+fs+'px "Ruposhi","Tiro Bangla","Hind Siliguri",serif';
+    while(ctx.measureText(name).width>r*1.0&&fs>14){fs-=2;ctx.font='400 '+fs+'px "Ruposhi","Tiro Bangla","Hind Siliguri",serif';}
+    ctx.fillText(name,0,fs*0.22);
+    ctx.font='500 '+(r*0.13)+'px "Hind Siliguri","Ruposhi",sans-serif';ctx.fillText("হিসাবের খাতা",0,r*0.46);
+    ctx.save();ctx.translate(0,-r*0.46);ctx.rotate(Math.PI/4);ctx.fillRect(-r*0.045,-r*0.045,r*0.09,r*0.09);ctx.restore();
+    ctx.save();ctx.translate(-r*0.2,-r*0.46);ctx.rotate(Math.PI/4);ctx.fillRect(-r*0.025,-r*0.025,r*0.05,r*0.05);ctx.restore();
+    ctx.save();ctx.translate(r*0.2,-r*0.46);ctx.rotate(Math.PI/4);ctx.fillRect(-r*0.025,-r*0.025,r*0.05,r*0.05);ctx.restore();
+    ctx.restore();
+  }
+  var LGK="hishab:logo";
+  try{var lv=localStorage.getItem(LGK);$("mlogo").value=lv===null?"নাজমুল":lv;}catch(e){$("mlogo").value="নাজমুল";}
+  $("mlogo").oninput=function(){try{localStorage.setItem(LGK,this.value);}catch(e){}drawMemo();};
   function paint4(ctx,x,W){
     var inc=x.type==="inc",P=palette4(x),INK="#1b1030",MU="#6b6485",NV="#2a1b5e";
     var B='"Hind Siliguri","Ruposhi","Noto Sans Bengali",sans-serif',T='"Ruposhi","Tiro Bangla","Hind Siliguri",serif';
@@ -1249,6 +1271,8 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
       ctx.restore();
       ctx.lineWidth=5;ctx.strokeStyle=hg;rr(ctx,a,top,b-a,bot-top,26);ctx.stroke();
       ctx.save();ctx.strokeStyle="#fbbf24";ctx.lineWidth=2;ctx.setLineDash([9,7]);rr(ctx,a+11,top+11,b-a-22,bot-top-22,20);ctx.stroke();ctx.restore();
+      var lg=$("mlogo").value.trim();
+      if(lg){ctx.save();ctx.globalAlpha=.2;logoMark(ctx,W/2,(top+172+bot-72)/2+8,118,P.a,lg);ctx.restore();}
       paint4(ctx,x,W);
       ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font='400 28px "Ruposhi","Tiro Bangla","Hind Siliguri",serif';ctx.fillText("ধন্যবাদ",W/2,bot-26);
     });
