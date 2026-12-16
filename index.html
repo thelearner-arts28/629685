@@ -298,6 +298,8 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     <label for="msig" style="margin-top:10px">সিগনেচার</label>
     <select id="msig"><option value="en">ইংরেজি — NAZMUL</option><option value="bn">আমার সিগনেচার (আঁকা বা ছবি)</option><option value="none">সিগনেচার ছাড়া</option></select>
     <button class="btn alt" id="sigEdit" type="button" style="margin-top:8px">সিগনেচার বদলান (আঁকুন বা ছবি দিন)</button>
+    <label for="psize" style="margin-top:10px">প্রিন্টের মাপ</label>
+    <select id="psize"><option value="a4">এ৪ কাগজ</option><option value="small">ছোট রসিদ (৮০ মিমি)</option></select>
     <div class="mcv"><canvas id="mcanvas"></canvas></div>
     <div class="mbtns" style="flex-wrap:wrap"><button class="btn" id="msave" type="button" style="flex:1 1 40%;width:auto">জেপিজি</button><button class="btn" id="mpng" type="button" style="flex:1 1 40%;width:auto">পিএনজি</button><button class="btn" id="mpdf" type="button" style="flex:1 1 40%;width:auto">পিডিএফ</button><button class="btn" id="mshare" type="button" style="flex:1 1 40%;width:auto">শেয়ার</button><button class="btn" id="mprint" type="button" style="flex:1 1 40%;width:auto">প্রিন্ট</button><button class="btn alt" id="mclose" type="button" style="flex:1 1 100%;width:auto">বন্ধ করুন</button></div>
     <div class="msg" id="mmsg" role="alert"></div>
@@ -794,14 +796,14 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     $("dList").innerHTML=rows.length?rows.map(function(x){
       var paid=paidOf(x),rem=Math.max(0,x.amount-paid),sure=dSure===x.id,open=dPay===x.id;
       var d=new Date(x.date+"T00:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short",year:"numeric"});
-      return '<li><div class="t"><b>'+esc(x.person)+'</b> <small style="color:var(--muted)">'+(x.dir==="get"?"পাব":"দেব")+'</small><span>'+d+(x.note?" — "+esc(x.note):"")+'<br>মোট '+tk(x.amount)+' · পরিশোধ '+tk(paid)+' · '+(rem>0?"বাকি "+tk(rem):"সম্পূর্ণ পরিশোধ ✓")+'</span></div><div class="a '+(x.dir==="get"?"in":"out")+'">'+tk(rem)+'</div><button class="del" data-dedit="'+x.id+'">এডিট</button>'+(x.pays&&x.pays.length?'<button class="del mm" data-drc="'+x.id+'">রসিদ</button>':'')+(rem>0?'<button class="del mm" data-dpay="'+x.id+'">পরিশোধ</button>':'')+'<button class="del'+(sure?" sure":"")+'" data-ddel="'+x.id+'">'+(sure?"নিশ্চিত?":"মুছুন")+'</button>'+(open?'<div style="flex-basis:100%;display:flex;gap:8px"><input id="dPayAmt" type="text" inputmode="decimal" placeholder="কত টাকা পরিশোধ হলো (সর্বোচ্চ '+bn(rem)+')"><button class="btn" style="margin:0;width:auto;padding:8px 16px" data-dok="'+x.id+'">সেভ</button></div>':'')+'</li>';
+      return '<li><div class="t"><b>'+esc(x.person)+'</b> <small style="color:var(--muted)">'+(x.dir==="get"?"পাব":"দেব")+'</small><span>'+d+(x.note?" — "+esc(x.note):"")+'<br>মোট '+tk(x.amount)+' · পরিশোধ '+tk(paid)+' · '+(rem>0?"বাকি "+tk(rem):"সম্পূর্ণ পরিশোধ ✓")+'</span></div><div class="a '+(x.dir==="get"?"in":"out")+'">'+tk(rem)+'</div><button class="del" data-dedit="'+x.id+'">এডিট</button>'+(x.pays&&x.pays.length?'<button class="del mm" data-drc="'+x.id+'">রসিদ</button>':'')+(rem>0?'<button class="del mm" data-dpay="'+x.id+'">পরিশোধ</button>':'')+'<button class="del'+(sure?" sure":"")+'" data-ddel="'+x.id+'">'+(sure?"নিশ্চিত?":"মুছুন")+'</button>'+(open?'<div style="flex-basis:100%;display:flex;gap:8px"><input id="dPayAmt" type="text" inputmode="decimal" placeholder="কত টাকা পরিশোধ হলো (সর্বোচ্চ '+bn(rem)+')"><button class="btn" style="margin:0;width:auto;padding:8px 16px" data-dok="'+x.id+'">সেভ</button></div>':'')+(x.pays&&x.pays.length?'<div style="flex-basis:100%;font-size:.85rem;color:var(--muted)">পরিশোধের ইতিহাস: '+x.pays.map(function(p,i){return '<button class="del mm" style="margin:2px 4px 2px 0" data-drc="'+x.id+'" data-pi="'+i+'">'+bt(p.date.slice(5))+' · '+tk(p.amt)+' · রসিদ</button>';}).join("")+'</div>':'')+'</li>';
     }).join(""):'<div class="empty">কোনো হিসাব নেই।</div>';
     if(dPay&&$("dPayAmt"))$("dPayAmt").focus();
   }
   $("dFilter").onchange=dRender;
   $("dList").onclick=function(e){
     var de0=e.target.closest("[data-dedit]");if(de0){startDEdit(+de0.dataset.dedit);return;}
-    var rc=e.target.closest("[data-drc]");if(rc){openDebtMemo(+rc.dataset.drc);return;}
+    var rc=e.target.closest("[data-drc]");if(rc){openDebtMemo(+rc.dataset.drc,rc.dataset.pi===undefined?null:+rc.dataset.pi);return;}
     var b=e.target.closest("[data-dpay]");if(b){var id=+b.dataset.dpay;dPay=dPay===id?null:id;dRender();return;}
     b=e.target.closest("[data-dok]");
     if(b){
@@ -867,9 +869,9 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   $("pinSet").onclick=function(){var p=normPin($("pinNew").value);if(p.length<4||p.length>6){pm("পিন ৪ থেকে ৬ সংখ্যার হতে হবে।");return;}hashPin(p).then(function(h){pinHash=h;try{localStorage.setItem(PK,h);}catch(e){}$("pinNew").value="";pm("পিন সেট হয়েছে। পরের বার খুললে পিন লাগবে।",1);});};
   $("pinOff").onclick=function(){pinHash="";try{localStorage.removeItem(PK);}catch(e){}pm("পিন বন্ধ করা হয়েছে।",1);};
   /* ধাপ ৩: পরিশোধের রসিদ, PNG, PDF, শেয়ার */
-  function openDebtMemo(id){
+  function openDebtMemo(id,idx){
     var x=dts.filter(function(r){return r.id===id})[0];if(!x||!x.pays||!x.pays.length)return;
-    var k=x.pays.length-1,p=x.pays[k],tot=x.pays.reduce(function(a,q){return a+q.amt},0),rem=Math.max(0,x.amount-tot);
+    var k=idx==null?x.pays.length-1:idx,p=x.pays[k],tot=x.pays.slice(0,k+1).reduce(function(a,q){return a+q.amt},0),rem=Math.max(0,x.amount-tot);
     memoId=id;memoObj={debt:true,did:id,type:x.dir==="get"?"inc":"exp",date:p.date,cat:"দেনা-পাওনা",note:"মোট "+tk(x.amount)+", এ পর্যন্ত পরিশোধ "+tk(tot)+", বাকি "+tk(rem)+(x.note?" — "+x.note:""),amount:p.amt,from:x.person,sn:k+1,items:[]};
     $("mmsg").textContent="";$("memo").hidden=false;document.body.classList.add("memo-open");drawMemo();$("mclose").focus();
   }
@@ -983,7 +985,11 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     state=state.filter(function(x){return !selSet[x.id]});
     selSet={};selSure=false;save();buildMonths();render();toast(bn(ids.length)+"টি ট্র্যাশে গেছে");
   };
-  $("mprint").onclick=function(){window.print();};
+  $("mprint").onclick=function(){
+    var st=document.getElementById("pstyle");if(!st){st=document.createElement("style");st.id="pstyle";document.head.appendChild(st);}
+    st.textContent=$("psize").value==="small"?"@page{size:80mm auto;margin:3mm}@media print{.mcv{max-width:100%!important}}":"@page{size:A4;margin:14mm}@media print{.mcv{max-width:430px!important}}";
+    window.print();
+  };
   var allCats=EXP.concat(INC.filter(function(c){return EXP.indexOf(c)<0}));
   $("selCat").innerHTML=allCats.map(function(c){return "<option>"+c+"</option>"}).join("");
   $("selCatGo").onclick=function(){
@@ -1068,7 +1074,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     ctx.textAlign="center";ctx.font='400 22px '+T;ctx.fillStyle=P[0];ctx.fillText("ধন্যবাদ",cx,y);
     return y+34;
   }
-  function drawMemo(){
+  function drawMemoV3(){
     var x=memoObj;if(!x)return;
     loadFonts().then(function(){
       var W=640,S=2,t=document.createElement("canvas").getContext("2d"),end=paint3(t,x,W),H=end+30,cv=$("mcanvas"),P=palette(x);
@@ -1146,6 +1152,107 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   };
   $("sigReset").onclick=function(){sigSaved="";try{localStorage.removeItem(SGK);}catch(e){}sigOk=false;sigImg.src=SIG0;sgMsg("আগের সিগনেচার ফিরে এসেছে।",1);};
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("sigpad").hidden)$("sigpad").hidden=true;});
+  /* আলপনা-নকশিকাঁথা ধাঁচের প্রাণবন্ত রসিদ */
+  function palette4(x){return x.debt?{a:"#6d28d9",b:"#ec4899",t:"#f5f3ff"}:x.type==="inc"?{a:"#047857",b:"#22c55e",t:"#ecfdf5"}:{a:"#e11d48",b:"#f97316",t:"#fff1f2"};}
+  function flower(c,cx,cy,r,col){c.fillStyle=col;for(var i=0;i<8;i++){var a=i*Math.PI/4;c.beginPath();c.arc(cx+Math.cos(a)*r*0.62,cy+Math.sin(a)*r*0.62,r*0.38,0,7);c.fill();}c.beginPath();c.arc(cx,cy,r*0.3,0,7);c.fill();}
+  function burst(c,cx,cy,r1,r2,n){c.beginPath();for(var i=0;i<n*2;i++){var a=i*Math.PI/n,r=i%2?r1:r2;c.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}c.closePath();}
+  function paint4(ctx,x,W){
+    var inc=x.type==="inc",P=palette4(x),INK="#1b1030",MU="#6b6485",NV="#2a1b5e";
+    var B='"Hind Siliguri","Ruposhi","Noto Sans Bengali",sans-serif',T='"Ruposhi","Tiro Bangla","Hind Siliguri",serif';
+    var L=72,R=W-72,cx=W/2,y;
+    function stitch(x1,x2,yy){ctx.save();ctx.strokeStyle=P.b;ctx.globalAlpha=.55;ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(x1,yy);ctx.lineTo(x2,yy);ctx.stroke();ctx.restore();}
+    function dots(x1,x2,yy){ctx.strokeStyle="#b9b0d6";ctx.lineWidth=1.5;ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(x1,yy);ctx.lineTo(x2,yy);ctx.stroke();ctx.setLineDash([]);}
+    ctx.textBaseline="alphabetic";ctx.textAlign="left";
+    ctx.fillStyle="rgba(255,255,255,.92)";ctx.font='400 19px '+T;ctx.fillText($("mtitle").value.trim()||"হিসাবের খাতা",L-20,72);
+    var label=x.debt?"পরিশোধের রসিদ":x.mb?(inc?"টাকা প্রাপ্তির রসিদ":"টাকা প্রেরণের রসিদ"):x.daily?"দিনের খরচের হিসাব":inc?"জমার রসিদ":"খরচের রসিদ";
+    ctx.fillStyle="#fff";ctx.font='400 42px '+T;ctx.fillText(label,L-20,130);
+    var tg=116,tx=R+20-tg;ctx.save();ctx.shadowColor="rgba(0,0,0,.18)";ctx.shadowBlur=10;ctx.shadowOffsetY=3;ctx.fillStyle="#fff";rr(ctx,tx,40,tg,64,16);ctx.fill();ctx.restore();
+    ctx.textAlign="center";ctx.fillStyle=MU;ctx.font='500 13px '+B;ctx.fillText(x.daily?"তারিখ":"রসিদ নং",tx+tg/2,60);
+    ctx.fillStyle=P.a;ctx.font='700 25px '+B;
+    ctx.fillText(x.daily?new Date(x.date+"T00:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short"}):(x.debt?"প-":x.mb?(inc?"ম.জ-":"ম.খ-"):(inc?"জ-":"খ-"))+bn(x.sn||0),tx+tg/2,92);
+    // টাকার ফিতা
+    ctx.fillStyle=MU;ctx.font='500 18px '+B;
+    ctx.fillText(x.debt?(inc?"প্রাপ্ত টাকা":"পরিশোধিত টাকা"):x.mb?(inc?"প্রাপ্ত টাকা":"প্রেরিত টাকা"):x.daily?"দিনের মোট খরচ":inc?"মোট জমা":"মোট খরচ",cx,246);
+    var rt=260,rh=84;
+    ctx.beginPath();ctx.moveTo(L-34,rt);ctx.lineTo(R+34,rt);ctx.lineTo(R+16,rt+rh/2);ctx.lineTo(R+34,rt+rh);ctx.lineTo(L-34,rt+rh);ctx.lineTo(L-16,rt+rh/2);ctx.closePath();
+    ctx.fillStyle=P.t;ctx.fill();ctx.strokeStyle=P.a;ctx.lineWidth=2.5;ctx.stroke();
+    var at=tk(x.amount),fs=60;ctx.font='400 '+fs+'px '+T;while(ctx.measureText(at).width>R-L-30&&fs>28){fs-=4;ctx.font='400 '+fs+'px '+T;}
+    ctx.fillStyle=P.a;ctx.fillText(at,cx,rt+rh/2+fs*0.34);
+    // সিল
+    var st=x.debt?"পরিশোধিত":x.mb?(inc?"প্রাপ্ত":"প্রেরিত"):x.daily?"দিনের হিসাব":inc?"জমা হয়েছে":"পরিশোধিত";
+    ctx.save();ctx.translate(R+14,rt-12);ctx.rotate(0.2);burst(ctx,0,0,46,54,16);ctx.fillStyle="#fbbf24";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,40,0,7);ctx.strokeStyle=P.a;ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle=P.a;ctx.font='700 16px '+B;var sl=wrapText(ctx,st,70);sl.forEach(function(q,i){ctx.fillText(q,0,5+(i-(sl.length-1)/2)*19);});ctx.restore();
+    y=rt+rh+38;ctx.fillStyle=MU;ctx.font='400 17px '+B;
+    var wl=wrapText(ctx,"কথায়: "+inWords(x.amount),R-L);wl.forEach(function(q,i){ctx.fillText(q,cx,y+i*25);});y+=wl.length*25+14;
+    stitch(L-40,R+40,y);ctx.fillStyle=P.t;ctx.beginPath();ctx.arc(18,y,13,0,7);ctx.fill();ctx.beginPath();ctx.arc(W-18,y,13,0,7);ctx.fill();
+    y+=46;
+    function row(lbl,val){
+      ctx.fillStyle=P.b;ctx.save();ctx.translate(L-14,y-6);ctx.rotate(Math.PI/4);ctx.fillRect(-4,-4,8,8);ctx.restore();
+      ctx.textAlign="left";ctx.font='500 17px '+B;ctx.fillStyle=MU;ctx.fillText(lbl,L,y);
+      ctx.textAlign="right";ctx.font='600 19px '+B;ctx.fillStyle=INK;
+      var ls=wrapText(ctx,val,R-L-110);ls.forEach(function(q,i){ctx.fillText(q,R+16,y+i*27);});
+      y+=Math.max(1,ls.length)*27+2;stitch(L-26,R+26,y);y+=30;
+    }
+    row("তারিখ",new Date(x.date+"T00:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"}));
+    if(x.time)row("সময়",bt(x.time));
+    if(x.via)row("মাধ্যম",x.via);
+    if(x.from)row((x.mb||x.debt)&&!inc?"প্রাপক":"প্রদানকারী",x.from);
+    if(x.shop)row("দোকান",x.shop);
+    if(!x.daily&&!x.mb&&!x.debt)row("ক্যাটাগরি",x.cat);
+    if(x.trx)row("ট্রানজেকশন আইডি",x.trx);
+    if(!x.daily&&x.note)row(x.mb?"কিসের জন্য":"বিবরণ",x.note);
+    if(x.items&&x.items.length){
+      var gr=ctx.createLinearGradient(L-34,0,R+34,0);gr.addColorStop(0,P.a);gr.addColorStop(1,P.b);
+      ctx.fillStyle=gr;rr(ctx,L-34,y-20,R-L+68,40,12);ctx.fill();
+      ctx.textAlign="left";ctx.fillStyle="#fff";ctx.font='700 17px '+B;ctx.fillText(x.daily?"আজকের খরচ":"পণ্যের তালিকা",L-20,y+6);
+      ctx.textAlign="right";ctx.fillText("টাকা",R+20,y+6);y+=44;
+      x.items.forEach(function(it,ix){
+        ctx.font='500 19px '+B;var nm=wrapText(ctx,it.n||"পণ্য",R-L-120),h=nm.length*26+(it.q!==1?24:0)+14;
+        if(ix%2===0){ctx.fillStyle=P.t;rr(ctx,L-34,y-24,R-L+68,h,10);ctx.fill();}
+        ctx.textAlign="left";ctx.fillStyle=INK;nm.forEach(function(q,k){ctx.fillText(q,L-20,y+k*26);});
+        var ty=y;y+=(nm.length-1)*26;
+        if(it.q!==1){ctx.font='400 15px '+B;ctx.fillStyle=MU;ctx.fillText(bn(it.q)+" × "+tk(it.p),L-20,y+22);y+=22;}
+        ctx.textAlign="right";ctx.font='700 19px '+B;ctx.fillStyle=INK;ctx.fillText(tk(Math.round(it.q*it.p*100)/100),R+20,ty);
+        y+=34;
+      });
+      y+=22;
+    }
+    y+=6;
+    var seed=((x.sn||1)*7919+(parseInt((x.date||"0").replace(/\D/g,""),10)||1))%2147483647||12345;
+    function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+    var bx=L-20;ctx.fillStyle=NV;for(var i=0;i<26;i++){var bw=1+Math.floor(rnd()*4);ctx.fillRect(bx,y,bw,34);bx+=bw+2+Math.floor(rnd()*2);}
+    ctx.textAlign="left";ctx.font='400 14px '+B;ctx.fillStyle=MU;ctx.fillText(bt(x.date)+(x.sn?"  "+(inc?"জ-":"খ-")+bn(x.sn):""),L-20,y+54);
+    if(sigMode()==="en"){ctx.textAlign="center";ctx.fillStyle="#14143c";ctx.font='400 56px "Mrs Saint Delafield","Brush Script MT",cursive';ctx.fillText("Nazmul",R-70,y+26);}
+    if(sigMode()==="bn"&&sigOk){var sw2=190,sh2=sw2*sigImg.naturalHeight/sigImg.naturalWidth;ctx.drawImage(sigImg,R-165,y+32-sh2,sw2,sh2);}
+    dots(R-170,R+20,y+32);ctx.textAlign="center";ctx.font='400 15px '+B;ctx.fillStyle=MU;ctx.fillText(sigMode()==="en"?"NAZMUL":"স্বাক্ষর",R-75,y+54);
+    return y+70;
+  }
+  function drawMemo(){
+    var x=memoObj;if(!x)return;
+    loadFonts().then(function(){
+      var W=640,S=2,t=document.createElement("canvas").getContext("2d"),end=paint4(t,x,W),H=end+106,cv=$("mcanvas"),P=palette4(x);
+      cv.width=W*S;cv.height=H*S;
+      var ctx=cv.getContext("2d");ctx.scale(S,S);
+      var bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,P.t);bg.addColorStop(1,"#ffffff");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+      ctx.globalAlpha=.12;ctx.fillStyle=P.b;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+      var a=18,b=W-18,top=18,bot=H-18,hg=ctx.createLinearGradient(a,0,b,0);hg.addColorStop(0,P.a);hg.addColorStop(1,P.b);
+      ctx.save();ctx.shadowColor="rgba(40,20,90,.25)";ctx.shadowBlur=22;ctx.shadowOffsetY=8;ctx.fillStyle="#fff";rr(ctx,a,top,b-a,bot-top,26);ctx.fill();ctx.restore();
+      ctx.save();rr(ctx,a,top,b-a,bot-top,26);ctx.clip();
+      ctx.fillStyle=hg;ctx.fillRect(a,top,b-a,172);
+      ctx.strokeStyle="rgba(255,255,255,.11)";ctx.lineWidth=1.6;
+      for(var i=-200;i<W+200;i+=26){ctx.beginPath();ctx.moveTo(i,top);ctx.lineTo(i+172,top+172);ctx.stroke();ctx.beginPath();ctx.moveTo(i+172,top);ctx.lineTo(i,top+172);ctx.stroke();}
+      flower(ctx,b-26,top+30,52,"rgba(255,255,255,.17)");flower(ctx,b-120,top+150,30,"rgba(255,255,255,.14)");flower(ctx,a+30,top+160,26,"rgba(255,255,255,.12)");
+      ctx.fillStyle=hg;for(var sx=a-4;sx<=b+4;sx+=28){ctx.beginPath();ctx.arc(sx+14,top+172,14,0,7);ctx.fill();}
+      ctx.fillRect(a,bot-72,b-a,72);for(var fx=a-4;fx<=b+4;fx+=28){ctx.beginPath();ctx.arc(fx+14,bot-72,14,0,7);ctx.fill();}
+      flower(ctx,a+50,bot-20,40,"rgba(255,255,255,.15)");flower(ctx,b-50,bot-24,34,"rgba(255,255,255,.15)");
+      ctx.restore();
+      ctx.lineWidth=5;ctx.strokeStyle=hg;rr(ctx,a,top,b-a,bot-top,26);ctx.stroke();
+      ctx.save();ctx.strokeStyle="#fbbf24";ctx.lineWidth=2;ctx.setLineDash([9,7]);rr(ctx,a+11,top+11,b-a-22,bot-top-22,20);ctx.stroke();ctx.restore();
+      paint4(ctx,x,W);
+      ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font='400 28px "Ruposhi","Tiro Bangla","Hind Siliguri",serif';ctx.fillText("ধন্যবাদ",W/2,bot-26);
+    });
+  }
   var mDup="",dEditId=null;
   $("fCat").innerHTML='<option value="all">সব ক্যাটাগরি</option>'+allCats.map(function(c){return "<option>"+c+"</option>"}).join("");
   $("fType").onchange=render;$("fCat").onchange=render;$("qAll").onchange=render;
