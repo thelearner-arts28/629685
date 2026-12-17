@@ -77,12 +77,15 @@ li .a{font-weight:700;white-space:nowrap}
 .irow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:8px 0}
 .mbtns{display:flex;gap:10px}
 .sel-off li>input[type=checkbox]{display:none}
+#list li,#mList li,#dList li{cursor:pointer}
+#list li:not(.open)>.del,#mList li:not(.open)>.del,#dList li:not(.open)>.del,#dList li:not(.open) .hist{display:none}
+#list li.open,#mList li.open,#dList li.open{background:var(--page);border-radius:14px;padding-left:10px;padding-right:10px}
 li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:0}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--rule);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(16,24,40,.06)}
 .nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:.76rem;color:var(--muted);padding:6px 2px;cursor:pointer;border-radius:12px}
 .nav button[aria-pressed="true"]{color:var(--pen);font-weight:700;background:var(--page)}
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fab{position:fixed;right:max(18px,calc(50% - 282px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:24;background:var(--pen);color:var(--onpen);border:0;border-radius:30px;padding:14px 22px;font:inherit;font-weight:700;font-size:1rem;box-shadow:0 10px 28px rgba(67,56,202,.38);cursor:pointer}
+.fab{position:fixed;right:max(18px,calc(50% - 282px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:24;background:var(--pen);color:var(--onpen);border:0;border-radius:50%;width:58px;height:58px;padding:0;font:inherit;font-weight:400;font-size:2rem;line-height:1;box-shadow:0 10px 28px rgba(67,56,202,.38);cursor:pointer}
 .fab[hidden]{display:none}
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(10,14,30,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
@@ -122,6 +125,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="qAll" style="width:auto"> সব মাসে খুঁজুন</label>
   <button class="btn alt" id="selMode" type="button" style="margin-top:8px">একসঙ্গে বাছাই চালু করুন</button></details>
   <div id="selbar" class="mbtns" style="margin-bottom:8px;flex-wrap:wrap" hidden><select id="selCat" aria-label="নতুন ক্যাটাগরি" style="flex:1 1 55%"></select><button class="btn alt" id="selCatGo" type="button" style="margin:0;flex:1 1 40%;width:auto">ক্যাটাগরি বদলান</button><button class="btn alt" id="selAll" type="button" style="margin:0">সব বাছুন</button><button class="btn alt" id="selDel" type="button" style="margin:0">নির্বাচিত মুছুন</button></div>
+  <div class="empty" style="padding:0 0 6px;font-size:.85rem">লাইনে ট্যাপ করলে মেমো, কপি, এডিট ও মুছুন বাটন আসবে।</div>
   <ul id="list" class="sel-off"></ul>
 </section>
 <div class="ctitle">বিশ্লেষণ ও রিপোর্ট</div>
@@ -169,6 +173,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   </section>
 <section><h2>লেনদেনের তালিকা</h2>
     <input id="mQ" type="search" placeholder="খুঁজুন: নাম, মাধ্যম, কিসের জন্য বা টাকা" style="margin-bottom:8px">
+    <div class="empty" style="padding:0 0 6px;font-size:.85rem">লাইনে ট্যাপ করলে বাটনগুলো আসবে।</div>
     <ul id="mList"></ul>
     <button class="btn alt" id="mCsv" type="button">এক্সেলের জন্য সিএসভি নামান</button>
     <div class="msg" id="mMsg" role="alert"></div>
@@ -196,6 +201,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
 <section><h2>তালিকা</h2>
     <select id="dFilter" style="margin-bottom:8px"><option value="all">সব</option><option value="open">শুধু বাকি আছে</option><option value="done">সম্পূর্ণ পরিশোধ</option></select>
     <input id="dQ" type="search" placeholder="খুঁজুন: নাম, বিবরণ বা টাকা" style="margin-bottom:8px">
+    <div class="empty" style="padding:0 0 6px;font-size:.85rem">লাইনে ট্যাপ করলে বাটনগুলো আসবে।</div>
     <ul id="dList"></ul>
   </section>
 </div>
@@ -235,7 +241,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
 </details></div>
 </div>
 <nav class="nav" aria-label="প্রধান মেনু"><button type="button" id="tMain" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>হিসাব</button><button type="button" id="tMb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>মোবাইল ব্যাংক</button><button type="button" id="tDb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>দেনা-পাওনা</button><button type="button" id="tMore" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>আরও</button></nav>
-<button type="button" class="fab" id="fab">＋ নতুন এন্ট্রি</button>
+<button type="button" class="fab" id="fab" aria-label="নতুন এন্ট্রি" title="নতুন এন্ট্রি">＋</button>
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-label="নতুন এন্ট্রি"><div class="sheetbox"><div class="sheethead"><h2>নতুন এন্ট্রি</h2><button type="button" class="x" id="sheetX" aria-label="বন্ধ করুন">✕</button></div>
   <div class="seg">
     <button type="button" class="e" id="bExp" aria-pressed="true">খরচ</button>
@@ -394,10 +400,10 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     ];
     $("stats").innerHTML=cells.map(function(c){return "<div><dt>"+c[0]+"</dt><dd>"+c[1]+(c[2]?"<small>"+c[2]+"</small>":"")+"</dd></div>"}).join("");
 
-    $("cats").innerHTML=keys.length?keys.map(function(k){
+    $("cats").innerHTML=(keys.length?donut(keys.map(function(k){return [k,s.cat[k]]}),s.exp):"")+(keys.length?keys.map(function(k,ki){
       var pc=Math.round(s.cat[k]/s.exp*100);
-      return '<div class="bar"><span>'+k+'</span><div class="track"><i style="width:'+pc+'%"></i></div><span>'+tk(s.cat[k])+'</span></div>';
-    }).join(""):'<div class="empty">এ মাসে এখনো কোনো খরচ লেখা হয়নি।</div>';
+      return '<div class="bar"><span>'+k+'</span><div class="track"><i style="width:'+pc+'%;background:'+PAL[ki%PAL.length]+'"></i></div><span>'+tk(s.cat[k])+'</span></div>';
+    }).join(""):'<div class="empty">এ মাসে এখনো কোনো খরচ লেখা হয়নি।</div>');
 
     var rows=state.filter(function(x){return x.date.slice(0,7)===m}).sort(function(a,b){return b.date.localeCompare(a.date)||b.id-a.id});
     var sm={};rows.forEach(function(x){if(x.type!=="inc")return;var k=x.from||"নাম দেওয়া নেই";(sm[k]=sm[k]||{t:0,c:0}).t+=x.amount;sm[k].c++;});
@@ -406,7 +412,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     var qv=normQ($("q").value),base=$("qAll").checked?state.slice().sort(function(a,b){return b.date.localeCompare(a.date)||b.id-a.id}):rows;var lrows=base.filter(function(x){if($("fType").value!=="all"&&x.type!==$("fType").value)return false;if($("fCat").value!=="all"&&x.cat!==$("fCat").value)return false;return !qv||[x.cat,x.note,x.shop,x.from,x.date,String(x.amount)].join(" ").toLowerCase().indexOf(qv)>-1;});
     $("list").innerHTML=lrows.length?lrows.map(function(x){
       var d=new Date(x.date+"T00:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short"}),sure=sureId===x.id;
-      return '<li><input type="checkbox" data-sel="'+x.id+'"'+(selSet[x.id]?" checked":"")+' aria-label="বাছাই" style="width:auto"><div class="t"><b>'+x.cat+'</b> <small style="color:var(--muted)">'+(x.type==="inc"?"জ-":"খ-")+bn(x.sn||0)+'</small><span>'+d+(x.from?" — "+esc(x.from)+" ("+esc(x.via||"")+(x.time?", "+bt(x.time):"")+")":"")+(x.shop?" — "+esc(x.shop):"")+(x.note?" — "+esc(x.note):"")+(x.items&&x.items.length?" — "+bn(x.items.length)+"টি পণ্য":"")+'</span></div><div class="a '+(x.type==="inc"?"in":"out")+'">'+(x.type==="inc"?"+":"−")+tk(x.amount)+'</div><button class="del" data-edit="'+x.id+'">এডিট</button><button class="del mm" data-memo="'+x.id+'">মেমো</button><button class="del'+(sure?" sure":"")+'" data-id="'+x.id+'">'+(sure?"নিশ্চিত?":"মুছুন")+'</button></li>';
+      return '<li'+(sureId===x.id?' class="open"':'')+'><input type="checkbox" data-sel="'+x.id+'"'+(selSet[x.id]?" checked":"")+' aria-label="বাছাই" style="width:auto"><div class="t"><b>'+x.cat+'</b> <small style="color:var(--muted)">'+(x.type==="inc"?"জ-":"খ-")+bn(x.sn||0)+'</small><span>'+d+(x.from?" — "+esc(x.from)+" ("+esc(x.via||"")+(x.time?", "+bt(x.time):"")+")":"")+(x.shop?" — "+esc(x.shop):"")+(x.note?" — "+esc(x.note):"")+(x.items&&x.items.length?" — "+bn(x.items.length)+"টি পণ্য":"")+'</span></div><div class="a '+(x.type==="inc"?"in":"out")+'">'+(x.type==="inc"?"+":"−")+tk(x.amount)+'</div><button class="del" data-edit="'+x.id+'">এডিট</button><button class="del" data-copy="'+x.id+'">কপি</button><button class="del mm" data-memo="'+x.id+'">মেমো</button><button class="del'+(sure?" sure":"")+'" data-id="'+x.id+'">'+(sure?"নিশ্চিত?":"মুছুন")+'</button></li>';
     }).join(""):'<div class="empty">কোনো লেনদেন নেই। উপরে প্রথম হিসাবটা লিখে ফেলুন।</div>';updSel(lrows.length);rRender();
   }
 
@@ -431,6 +437,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   $("budget").oninput=function(){var v=calc(this.value);budget=isNaN(v)||v<0?0:v;save();render();};
   $("list").onclick=function(e){
     var cbx=e.target.closest("[data-sel]");if(cbx){if(cbx.checked)selSet[cbx.dataset.sel]=1;else delete selSet[cbx.dataset.sel];selSure=false;updSel();return;}
+    var cpb=e.target.closest("[data-copy]");if(cpb){startEdit(+cpb.dataset.copy);stopEdit();$("date").value=todayStr;$("sheet").querySelector("h2").textContent="নতুন এন্ট্রি (কপি)";return;}
     var eb=e.target.closest("[data-edit]");if(eb){startEdit(+eb.dataset.edit);return;}
     var mb=e.target.closest("[data-memo]");if(mb){openMemo(+mb.dataset.memo);return;}
     var b=e.target.closest(".del");if(!b)return;var id=+b.dataset.id;
@@ -743,7 +750,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     var mq=normQ($("mQ").value),mrows=mq?rows.filter(function(x){return [x.party,x.via,x.purpose,x.trx,x.date,String(x.amount)].join(" ").toLowerCase().indexOf(mq)>-1}):rows;
     $("mList").innerHTML=mrows.length?mrows.map(function(x){
       var d=new Date(x.date+"T00:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short"}),sure=mSure===x.id;
-      return '<li><div class="t"><b>'+esc(x.party)+'</b> <small style="color:var(--muted)">'+esc(x.via)+' • '+(x.type==="in"?"ম.জ-":"ম.খ-")+bn(x.sn||0)+'</small><span>'+d+(x.time?", "+bt(x.time):"")+(x.purpose?" — "+esc(x.purpose):"")+(x.trx?" — "+esc(x.trx):"")+'</span></div><div class="a '+(x.type==="in"?"in":"out")+'">'+(x.type==="in"?"+":"−")+tk(x.amount)+'</div><button class="del" data-medit="'+x.id+'">এডিট</button><button class="del mm" data-mmemo="'+x.id+'">রসিদ</button><button class="del'+(sure?" sure":"")+'" data-mdel="'+x.id+'">'+(sure?"নিশ্চিত?":"মুছুন")+'</button></li>';
+      return '<li'+(sure?' class="open"':'')+'><div class="t"><b>'+esc(x.party)+'</b> <small style="color:var(--muted)">'+esc(x.via)+' • '+(x.type==="in"?"ম.জ-":"ম.খ-")+bn(x.sn||0)+'</small><span>'+d+(x.time?", "+bt(x.time):"")+(x.purpose?" — "+esc(x.purpose):"")+(x.trx?" — "+esc(x.trx):"")+'</span></div><div class="a '+(x.type==="in"?"in":"out")+'">'+(x.type==="in"?"+":"−")+tk(x.amount)+'</div><button class="del" data-medit="'+x.id+'">এডিট</button><button class="del mm" data-mmemo="'+x.id+'">রসিদ</button><button class="del'+(sure?" sure":"")+'" data-mdel="'+x.id+'">'+(sure?"নিশ্চিত?":"মুছুন")+'</button></li>';
     }).join(""):'<div class="empty">এ মাসে কোনো লেনদেন নেই।</div>';
   }
   $("mList").onclick=function(e){
@@ -798,7 +805,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     $("dList").innerHTML=rows.length?rows.map(function(x){
       var paid=paidOf(x),rem=Math.max(0,x.amount-paid),sure=dSure===x.id,open=dPay===x.id;
       var d=new Date(x.date+"T00:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short",year:"numeric"});
-      return '<li><div class="t"><b>'+esc(x.person)+'</b> <small style="color:var(--muted)">'+(x.dir==="get"?"পাব":"দেব")+'</small><span>'+d+(x.note?" — "+esc(x.note):"")+'<br>মোট '+tk(x.amount)+' · পরিশোধ '+tk(paid)+' · '+(rem>0?"বাকি "+tk(rem):"সম্পূর্ণ পরিশোধ ✓")+'</span></div><div class="a '+(x.dir==="get"?"in":"out")+'">'+tk(rem)+'</div><button class="del" data-dedit="'+x.id+'">এডিট</button>'+(x.pays&&x.pays.length?'<button class="del mm" data-drc="'+x.id+'">রসিদ</button>':'')+(rem>0?'<button class="del mm" data-dpay="'+x.id+'">পরিশোধ</button>':'')+'<button class="del'+(sure?" sure":"")+'" data-ddel="'+x.id+'">'+(sure?"নিশ্চিত?":"মুছুন")+'</button>'+(open?'<div style="flex-basis:100%;display:flex;gap:8px"><input id="dPayAmt" type="text" inputmode="decimal" placeholder="কত টাকা পরিশোধ হলো (সর্বোচ্চ '+bn(rem)+')"><button class="btn" style="margin:0;width:auto;padding:8px 16px" data-dok="'+x.id+'">সেভ</button></div>':'')+(x.pays&&x.pays.length?'<div style="flex-basis:100%;font-size:.85rem;color:var(--muted)">পরিশোধের ইতিহাস: '+x.pays.map(function(p,i){return '<button class="del mm" style="margin:2px 4px 2px 0" data-drc="'+x.id+'" data-pi="'+i+'">'+bt(p.date.slice(5))+' · '+tk(p.amt)+' · রসিদ</button>';}).join("")+'</div>':'')+'</li>';
+      return '<li'+(sure||open?' class="open"':'')+'><div class="t"><b>'+esc(x.person)+'</b> <small style="color:var(--muted)">'+(x.dir==="get"?"পাব":"দেব")+'</small><span>'+d+(x.note?" — "+esc(x.note):"")+'<br>মোট '+tk(x.amount)+' · পরিশোধ '+tk(paid)+' · '+(rem>0?"বাকি "+tk(rem):"সম্পূর্ণ পরিশোধ ✓")+'</span></div><div class="a '+(x.dir==="get"?"in":"out")+'">'+tk(rem)+'</div><button class="del" data-dedit="'+x.id+'">এডিট</button>'+(x.pays&&x.pays.length?'<button class="del mm" data-drc="'+x.id+'">রসিদ</button>':'')+(rem>0?'<button class="del mm" data-dpay="'+x.id+'">পরিশোধ</button>':'')+'<button class="del'+(sure?" sure":"")+'" data-ddel="'+x.id+'">'+(sure?"নিশ্চিত?":"মুছুন")+'</button>'+(open?'<div style="flex-basis:100%;display:flex;gap:8px"><input id="dPayAmt" type="text" inputmode="decimal" placeholder="কত টাকা পরিশোধ হলো (সর্বোচ্চ '+bn(rem)+')"><button class="btn" style="margin:0;width:auto;padding:8px 16px" data-dok="'+x.id+'">সেভ</button></div>':'')+(x.pays&&x.pays.length?'<div class="hist" style="flex-basis:100%;font-size:.85rem;color:var(--muted)">পরিশোধের ইতিহাস: '+x.pays.map(function(p,i){return '<button class="del mm" style="margin:2px 4px 2px 0" data-drc="'+x.id+'" data-pi="'+i+'">'+bt(p.date.slice(5))+' · '+tk(p.amt)+' · রসিদ</button>';}).join("")+'</div>':'')+'</li>';
     }).join(""):'<div class="empty">কোনো হিসাব নেই।</div>';
     if(dPay&&$("dPayAmt"))$("dPayAmt").focus();
   }
@@ -1277,6 +1284,12 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
       ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font='400 28px "Ruposhi","Tiro Bangla","Hind Siliguri",serif';ctx.fillText("ধন্যবাদ",W/2,bot-26);
     });
   }
+  var PAL=["#e11d48","#f97316","#f59e0b","#22c55e","#14b8a6","#3b82f6","#8b5cf6","#ec4899","#64748b"];
+  function donut(data,total){
+    var C=2*Math.PI*60,off=0,segs=data.map(function(d,i){var len=total?d[1]/total*C:0,sg='<circle cx="80" cy="80" r="60" fill="none" stroke="'+PAL[i%PAL.length]+'" stroke-width="24" stroke-dasharray="'+Math.max(0,len-1.5).toFixed(2)+' '+(C-Math.max(0,len-1.5)).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 80 80)"/>';off+=len;return sg;}).join("");
+    return '<svg viewBox="0 0 160 160" width="170" height="170" role="img" aria-label="ক্যাটাগরি অনুযায়ী খরচের চক্র" style="display:block;margin:0 auto 10px"><circle cx="80" cy="80" r="60" fill="none" stroke="var(--page)" stroke-width="24"/>'+segs+'<text x="80" y="76" text-anchor="middle" font-size="11" fill="var(--muted)">মোট খরচ</text><text x="80" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">'+tk(total)+'</text></svg>';
+  }
+  ["list","mList","dList"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target.closest("button,input,select,a,label"))return;var li=e.target.closest("li");if(li)li.classList.toggle("open");});});
   var mDup="",dEditId=null;
   $("fCat").innerHTML='<option value="all">সব ক্যাটাগরি</option>'+allCats.map(function(c){return "<option>"+c+"</option>"}).join("");
   $("fType").onchange=render;$("fCat").onchange=render;$("qAll").onchange=render;
