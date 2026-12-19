@@ -303,6 +303,14 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     <input id="mtitle" type="text" maxlength="40" placeholder="হিসাবের খাতা">
     <label for="mlogo" style="margin-top:10px">মাঝখানের লোগোর নাম (খালি রাখলে লোগো থাকবে না)</label>
     <input id="mlogo" type="text" maxlength="14" placeholder="নাজমুল">
+    <details class="flt"><summary>রসিদের ধাঁচ ও ব্যবসার তথ্য</summary>
+      <label for="mstyle">রসিদের ধাঁচ</label>
+      <select id="mstyle"><option value="pro">প্রফেশনাল (ইনভয়েস)</option><option value="alp">আলপনা (রঙিন)</option></select>
+      <label for="mAddr" style="margin-top:8px">ঠিকানা (ঐচ্ছিক)</label>
+      <input id="mAddr" type="text" maxlength="70" placeholder="যেমন: ১২ নং রোড, চট্টগ্রাম">
+      <label for="mPhone" style="margin-top:8px">ফোন বা ইমেইল (ঐচ্ছিক)</label>
+      <input id="mPhone" type="text" maxlength="40" placeholder="যেমন: ০১৭xxxxxxxx">
+    </details>
     <label for="msig" style="margin-top:10px">সিগনেচার</label>
     <select id="msig"><option value="en">ইংরেজি — NAZMUL</option><option value="bn">আমার সিগনেচার (আঁকা বা ছবি)</option><option value="none">সিগনেচার ছাড়া</option></select>
     <button class="btn alt" id="sigEdit" type="button" style="margin-top:8px">সিগনেচার বদলান (আঁকুন বা ছবি দিন)</button>
@@ -1257,7 +1265,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     dots(R-170,R+20,y+32);ctx.textAlign="center";ctx.font='400 15px '+B;ctx.fillStyle=MU;ctx.fillText(sigMode()==="en"?"NAZMUL":"স্বাক্ষর",R-75,y+54);
     return y+70;
   }
-  function drawMemo(){
+  function drawMemoAlpona(){
     var x=memoObj;if(!x)return;
     loadFonts().then(function(){
       var W=640,S=2,t=document.createElement("canvas").getContext("2d"),end=paint4(t,x,W),H=end+106,cv=$("mcanvas"),P=palette4(x);
@@ -1290,6 +1298,112 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     return '<svg viewBox="0 0 160 160" width="170" height="170" role="img" aria-label="ক্যাটাগরি অনুযায়ী খরচের চক্র" style="display:block;margin:0 auto 10px"><circle cx="80" cy="80" r="60" fill="none" stroke="var(--page)" stroke-width="24"/>'+segs+'<text x="80" y="76" text-anchor="middle" font-size="11" fill="var(--muted)">মোট খরচ</text><text x="80" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">'+tk(total)+'</text></svg>';
   }
   ["list","mList","dList"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target.closest("button,input,select,a,label"))return;var li=e.target.closest("li");if(li)li.classList.toggle("open");});});
+  /* প্রফেশনাল ইনভয়েস ধাঁচের রসিদ */
+  function bizGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+  $("mstyle").value=bizGet("hishab:mstyle","pro");$("mAddr").value=bizGet("hishab:addr","");$("mPhone").value=bizGet("hishab:phone","");
+  $("mstyle").onchange=function(){try{localStorage.setItem("hishab:mstyle",this.value);}catch(e){}drawMemo();};
+  $("mAddr").oninput=function(){try{localStorage.setItem("hishab:addr",this.value);}catch(e){}drawMemo();};
+  $("mPhone").oninput=function(){try{localStorage.setItem("hishab:phone",this.value);}catch(e){}drawMemo();};
+  function palette5(x){return x.debt?"#3730a3":x.type==="inc"?"#0b6b4f":"#a1182b";}
+  function firstG(t){try{if(typeof Intl.Segmenter==="function"){var g=Array.from(new Intl.Segmenter("bn",{granularity:"grapheme"}).segment(t));if(g.length)return g[0].segment;}}catch(e){}return Array.from(t)[0]||"হ";}
+  function paint5(ctx,x,W,BR){
+    var inc=x.type==="inc",INK="#0f1b3d",MU="#5b6683",LN="#dfe3ee",TINT="#f5f7fc";
+    var B='"Hind Siliguri","Ruposhi","Noto Sans Bengali",sans-serif',T='"Ruposhi","Tiro Bangla","Hind Siliguri",serif';
+    var L=54,R=W-54,y=64,i;
+    var nm=$("mlogo").value.trim()||$("mtitle").value.trim()||"হিসাবের খাতা",addr=$("mAddr").value.trim(),ph=$("mPhone").value.trim();
+    ctx.textBaseline="alphabetic";
+    ctx.fillStyle=BR;ctx.beginPath();ctx.arc(L+27,y+12,27,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(L+27,y+12,22,0,7);ctx.stroke();
+    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font='400 30px '+T;ctx.fillText(firstG(nm),L+27,y+23);
+    var nx=L+70,ny=y+6;ctx.textAlign="left";ctx.fillStyle=INK;ctx.font='400 28px '+T;ctx.fillText(nm,nx,ny);
+    ctx.font='400 14px '+B;ctx.fillStyle=MU;var bl=ny+22;
+    if(addr){wrapText(ctx,addr,250).slice(0,2).forEach(function(q){ctx.fillText(q,nx,bl);bl+=19;});}
+    if(ph){ctx.fillText(ph,nx,bl);bl+=19;}
+    var label=x.debt?"পরিশোধের রসিদ":x.mb?(inc?"টাকা প্রাপ্তির রসিদ":"টাকা প্রেরণের রসিদ"):x.daily?"দিনের খরচের হিসাব":inc?"জমার রসিদ":"খরচের রসিদ";
+    ctx.textAlign="right";ctx.fillStyle=BR;ctx.font='400 30px '+T;ctx.fillText(label,R,y+10);
+    var sn=x.daily?"":(x.debt?"প-":x.mb?(inc?"ম.জ-":"ম.খ-"):(inc?"জ-":"খ-"))+bn(x.sn||0);
+    ctx.fillStyle=INK;ctx.font='700 16px '+B;ctx.fillText(sn?"রসিদ নং  "+sn:"দিনের মেমো",R,y+36);
+    ctx.fillStyle=MU;ctx.font='400 15px '+B;ctx.fillText("তারিখ  "+new Date(x.date+"T00:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"})+(x.time?"  ·  "+bt(x.time):""),R,y+58);
+    y=Math.max(bl,y+66)+14;
+    ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();y+=22;
+    // তথ্য-ছক
+    var cells=[];
+    if(x.from)cells.push([(x.mb||x.debt)&&!inc?"প্রাপক":"প্রদানকারী",x.from]);
+    if(x.via)cells.push(["মাধ্যম",x.via]);
+    if(x.shop)cells.push(["দোকান / স্থান",x.shop]);
+    if(!x.daily&&!x.mb&&!x.debt)cells.push(["ক্যাটাগরি",x.cat]);
+    if(x.trx)cells.push(["ট্রানজেকশন আইডি",x.trx]);
+    if(cells.length){
+      var cw=(R-L-36)/2,rows=[],hs=[];
+      for(i=0;i<cells.length;i+=2){
+        var r=[cells[i],cells[i+1]].filter(Boolean),h=0;
+        ctx.font='600 17px '+B;r.forEach(function(c){c.ls=wrapText(ctx,c[1],cw);h=Math.max(h,c.ls.length);});
+        rows.push(r);hs.push(h);
+      }
+      var tot=hs.reduce(function(a,h){return a+34+h*23},0)+12;
+      ctx.fillStyle=TINT;rr(ctx,L,y-6,R-L,tot,10);ctx.fill();
+      var cy=y+16;
+      rows.forEach(function(r,ri){
+        r.forEach(function(c,ci){var cx2=L+18+ci*(cw+0);ctx.textAlign="left";ctx.fillStyle=MU;ctx.font='500 13px '+B;ctx.fillText(c[0],cx2,cy);ctx.fillStyle=INK;ctx.font='600 17px '+B;c.ls.forEach(function(q,k){ctx.fillText(q,cx2,cy+22+k*23);});});
+        cy+=34+hs[ri]*23;
+      });
+      y+=tot+20;
+    }
+    // টেবিল
+    var items=x.items&&x.items.length?x.items:[{n:x.note||x.cat||"লেনদেন",q:1,p:x.amount}];
+    ctx.fillStyle=INK;rr(ctx,L,y,R-L,36,6);ctx.fill();
+    ctx.fillStyle="#fff";ctx.font='600 14px '+B;ctx.textAlign="left";ctx.fillText(x.daily?"খরচের বিবরণ":"বিবরণ",L+14,y+23);
+    ctx.textAlign="right";ctx.fillText("পরিমাণ",R-196,y+23);ctx.fillText("দর",R-108,y+23);ctx.fillText("টাকা",R-14,y+23);
+    y+=36;
+    items.forEach(function(it,ix){
+      ctx.font='500 17px '+B;var ls=wrapText(ctx,it.n||"পণ্য",R-L-310),h=Math.max(1,ls.length)*23+22;
+      if(ix%2===1){ctx.fillStyle=TINT;ctx.fillRect(L,y,R-L,h);}
+      ctx.textAlign="left";ctx.fillStyle=INK;ls.forEach(function(q,k){ctx.fillText(q,L+14,y+26+k*23);});
+      ctx.textAlign="right";ctx.fillStyle=MU;ctx.fillText(bn(it.q),R-196,y+26);ctx.fillText(tk(it.p),R-108,y+26);
+      ctx.fillStyle=INK;ctx.font='700 17px '+B;ctx.fillText(tk(Math.round(it.q*it.p*100)/100),R-14,y+26);
+      y+=h;ctx.strokeStyle=LN;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();
+    });
+    if(x.items&&x.items.length&&!x.daily&&x.note){ctx.textAlign="left";ctx.fillStyle=MU;ctx.font='500 13px '+B;ctx.fillText(x.mb?"কিসের জন্য":"মন্তব্য",L,y+22);ctx.fillStyle=INK;ctx.font='500 16px '+B;var nl=wrapText(ctx,x.note,R-L-90);nl.forEach(function(q,k){ctx.fillText(q,L+84,y+22+k*22);});y+=nl.length*22+10;}
+    y+=26;
+    // সর্বমোট ও কথায়
+    var bw=252,bx=R-bw,cap=x.debt?(inc?"প্রাপ্ত টাকা":"পরিশোধিত টাকা"):x.mb?(inc?"প্রাপ্ত টাকা":"প্রেরিত টাকা"):x.daily?"দিনের মোট খরচ":inc?"মোট জমা":"সর্বমোট";
+    ctx.fillStyle=TINT;rr(ctx,bx,y,bw,76,10);ctx.fill();ctx.fillStyle=BR;ctx.fillRect(bx,y,5,76);
+    ctx.textAlign="left";ctx.fillStyle=MU;ctx.font='500 14px '+B;ctx.fillText(cap,bx+20,y+26);
+    var at=tk(x.amount),fs=32;ctx.font='700 '+fs+'px '+B;while(ctx.measureText(at).width>bw-40&&fs>18){fs-=2;ctx.font='700 '+fs+'px '+B;}
+    ctx.textAlign="right";ctx.fillStyle=BR;ctx.fillText(at,R-16,y+60);
+    ctx.textAlign="left";ctx.fillStyle=MU;ctx.font='500 13px '+B;ctx.fillText("কথায়",L,y+18);
+    ctx.fillStyle=INK;ctx.font='500 16px '+B;var wl=wrapText(ctx,inWords(x.amount),R-L-bw-24);wl.forEach(function(q,k){ctx.fillText(q,L,y+42+k*22);});
+    var st=x.debt?"পরিশোধিত":x.mb?(inc?"প্রাপ্ত":"প্রেরিত"):x.daily?"দিনের হিসাব":inc?"জমা হয়েছে":"পরিশোধিত";
+    var py=y+42+Math.max(1,wl.length)*22+10;ctx.font='700 13px '+B;var pw=ctx.measureText(st).width+28;
+    ctx.strokeStyle=BR;ctx.lineWidth=1.6;rr(ctx,L,py,pw,28,14);ctx.stroke();ctx.fillStyle=BR;ctx.textAlign="center";ctx.fillText(st,L+pw/2,py+19);
+    y=Math.max(y+76,py+28)+44;
+    // স্বাক্ষর
+    var sy=y+46;
+    ctx.strokeStyle="#9aa4bd";ctx.lineWidth=1.2;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(L,sy);ctx.lineTo(L+170,sy);ctx.stroke();ctx.beginPath();ctx.moveTo(R-190,sy);ctx.lineTo(R,sy);ctx.stroke();
+    ctx.textAlign="center";ctx.fillStyle=MU;ctx.font='400 14px '+B;ctx.fillText("গ্রহীতার স্বাক্ষর",L+85,sy+22);ctx.fillText(sigMode()==="en"?"NAZMUL — কর্তৃপক্ষ":"কর্তৃপক্ষের স্বাক্ষর",R-95,sy+22);
+    if(sigMode()==="en"){ctx.fillStyle="#14143c";ctx.font='400 52px "Mrs Saint Delafield","Brush Script MT",cursive';ctx.fillText("Nazmul",R-95,sy-2);}
+    if(sigMode()==="bn"&&sigOk){var sw2=180,sh2=sw2*sigImg.naturalHeight/sigImg.naturalWidth;ctx.drawImage(sigImg,R-185,sy+2-sh2,sw2,sh2);}
+    y=sy+52;
+    ctx.strokeStyle=LN;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();
+    ctx.textAlign="center";ctx.fillStyle=MU;ctx.font='400 13px '+B;ctx.fillText("ধন্যবাদ। এই রসিদটি কম্পিউটারে তৈরি।",W/2,y+24);
+    return y+44;
+  }
+  function drawMemoPro(){
+    var x=memoObj;if(!x)return;
+    loadFonts().then(function(){
+      var W=640,S=2,BR=palette5(x),t=document.createElement("canvas").getContext("2d"),end=paint5(t,x,W,BR),H=end+22,cv=$("mcanvas");
+      cv.width=W*S;cv.height=H*S;
+      var ctx=cv.getContext("2d");ctx.scale(S,S);
+      ctx.fillStyle="#e9edf5";ctx.fillRect(0,0,W,H);
+      ctx.save();ctx.shadowColor="rgba(15,27,61,.18)";ctx.shadowBlur=20;ctx.shadowOffsetY=6;ctx.fillStyle="#fff";rr(ctx,18,18,W-36,H-36,10);ctx.fill();ctx.restore();
+      ctx.save();rr(ctx,18,18,W-36,H-36,10);ctx.clip();ctx.fillStyle=BR;ctx.fillRect(18,18,W-36,8);ctx.restore();
+      var lg=$("mlogo").value.trim();
+      if(lg){ctx.save();ctx.globalAlpha=.06;logoMark(ctx,W/2,H/2+20,150,BR,lg);ctx.restore();}
+      paint5(ctx,x,W,BR);
+    });
+  }
+  function drawMemo(){if(($("mstyle").value||"pro")==="alp")drawMemoAlpona();else drawMemoPro();}
   var mDup="",dEditId=null;
   $("fCat").innerHTML='<option value="all">সব ক্যাটাগরি</option>'+allCats.map(function(c){return "<option>"+c+"</option>"}).join("");
   $("fType").onchange=render;$("fCat").onchange=render;$("qAll").onchange=render;
