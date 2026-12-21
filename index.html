@@ -38,7 +38,14 @@ select.month{width:auto;background:var(--card)}
 .sum small,label,dt{color:var(--muted);font-size:.88rem}
 .sum b{display:block;font-size:1.12rem;font-weight:700}
 .in{color:var(--in)}.out{color:var(--out)}
-section,details.card{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+section,details.card{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:16px;margin-top:12px}
+.slim{padding:12px 16px}.slim .meter{margin-top:0}
+.hint{color:var(--muted);font-size:.8rem;font-family:"Hind Siliguri",sans-serif}
+details.card>summary span small{display:block;color:var(--muted);font-size:.8rem;font-family:"Hind Siliguri",sans-serif;margin-top:1px}
+.rp{display:none}
+#viewReport[data-rp="m"] .rp-m,#viewReport[data-rp="y"] .rp-y,#viewReport[data-rp="w"] .rp-w{display:block}
+.seg button.n[aria-pressed="true"]{background:var(--pen);color:var(--onpen)}
+#viewReport .seg{margin-top:4px}
 details.card>summary,details.flt>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:"Ruposhi","Tiro Bangla",serif;font-size:1.2rem}
 details.flt>summary{font-family:inherit;font-size:.95rem;color:var(--pen);font-weight:600;margin:6px 0}
 summary::-webkit-details-marker{display:none}
@@ -82,7 +89,7 @@ li .a{font-weight:700;white-space:nowrap}
 #list li.open,#mList li.open,#dList li.open{background:var(--page);border-radius:14px;padding-left:10px;padding-right:10px}
 li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:0}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--rule);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(16,24,40,.06)}
-.nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:.76rem;color:var(--muted);padding:6px 2px;cursor:pointer;border-radius:12px}
+.nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:.72rem;color:var(--muted);padding:6px 1px;cursor:pointer;border-radius:12px}
 .nav button[aria-pressed="true"]{color:var(--pen);font-weight:700;background:var(--page)}
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fab{position:fixed;right:max(18px,calc(50% - 282px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:24;background:var(--pen);color:var(--onpen);border:0;border-radius:50%;width:58px;height:58px;padding:0;font:inherit;font-weight:400;font-size:2rem;line-height:1;box-shadow:0 10px 28px rgba(67,56,202,.38);cursor:pointer}
@@ -126,43 +133,44 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
 <div id="viewMain">
 <div id="bkWarn" hidden role="button" tabindex="0" style="cursor:pointer;background:var(--card);border:1px solid var(--out);border-radius:8px;padding:10px 12px;margin-bottom:12px"></div>
 <div class="hero"><small>এই মাসে বাকি আছে</small><div id="bal">৳ ০</div><div class="hrow"><div><small>জমা (সঞ্চয়)</small><b id="inc">৳ ০</b></div><div><small>খরচ</small><b id="exp">৳ ০</b></div></div></div>
-<section><h2>এ মাসের বাজেট</h2>
-  <div class="bud"><label for="budget">সীমা ৳</label><input id="budget" type="text" inputmode="decimal" placeholder="যেমন: ২০০০০"></div>
-  <div class="meter"><i id="mfill"></i></div>
-  <div class="empty" id="mtext">বাজেট বসালে কত খরচ করা যাবে তার হিসাব এখানে দেখাবে।</div>
-</section>
-<section><h2>লেনদেনের তালিকা</h2><input id="q" type="search" placeholder="এই মাসে খুঁজুন: নাম, বিবরণ, ক্যাটাগরি বা টাকা" style="margin-bottom:8px">
-  <details class="flt"><summary>ছাঁকুন ও একসঙ্গে বাছাই</summary><div class="grid" style="margin-bottom:8px"><select id="fType" aria-label="ধরন"><option value="all">সব ধরন</option><option value="inc">শুধু জমা</option><option value="exp">শুধু খরচ</option></select><select id="fCat" aria-label="ক্যাটাগরি"></select></div>
+<section class="slim"><div class="meter"><i id="mfill"></i></div><div class="empty" id="mtext">বাজেট বসালে কত খরচ করা যাবে তার হিসাব এখানে দেখাবে।</div><details class="flt"><summary>বাজেটের সীমা বদলান</summary><div class="bud"><label for="budget">সীমা ৳</label><input id="budget" type="text" inputmode="decimal" placeholder="যেমন: ২০০০০"></div></details></section>
+<section><h2>লেনদেন <small class="hint">লাইনে ট্যাপ করুন</small></h2><details class="flt"><summary>খুঁজুন ও ছাঁকুন</summary><input id="q" type="search" placeholder="এই মাসে খুঁজুন: নাম, বিবরণ, ক্যাটাগরি বা টাকা" style="margin-bottom:8px"><div class="grid" style="margin-bottom:8px"><select id="fType" aria-label="ধরন"><option value="all">সব ধরন</option><option value="inc">শুধু জমা</option><option value="exp">শুধু খরচ</option></select><select id="fCat" aria-label="ক্যাটাগরি"></select></div>
   <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="qAll" style="width:auto"> সব মাসে খুঁজুন</label>
-  <button class="btn alt" id="selMode" type="button" style="margin-top:8px">একসঙ্গে বাছাই চালু করুন</button></details>
-  <div id="selbar" class="mbtns" style="margin-bottom:8px;flex-wrap:wrap" hidden><select id="selCat" aria-label="নতুন ক্যাটাগরি" style="flex:1 1 55%"></select><button class="btn alt" id="selCatGo" type="button" style="margin:0;flex:1 1 40%;width:auto">ক্যাটাগরি বদলান</button><button class="btn alt" id="selAll" type="button" style="margin:0">সব বাছুন</button><button class="btn alt" id="selDel" type="button" style="margin:0">নির্বাচিত মুছুন</button></div>
-  <div class="empty" style="padding:0 0 6px;font-size:.85rem">লাইনে ট্যাপ করলে মেমো, কপি, এডিট ও মুছুন বাটন আসবে।</div>
-  <ul id="list" class="sel-off"></ul>
+  <button class="btn alt" id="selMode" type="button" style="margin-top:8px">একসঙ্গে বাছাই চালু করুন</button></details><div id="selbar" class="mbtns" style="margin-bottom:8px;flex-wrap:wrap" hidden><select id="selCat" aria-label="নতুন ক্যাটাগরি" style="flex:1 1 55%"></select><button class="btn alt" id="selCatGo" type="button" style="margin:0;flex:1 1 40%;width:auto">ক্যাটাগরি বদলান</button><button class="btn alt" id="selAll" type="button" style="margin:0">সব বাছুন</button><button class="btn alt" id="selDel" type="button" style="margin:0">নির্বাচিত মুছুন</button></div>
+<ul id="list" class="sel-off"></ul>
+<button class="btn alt" id="moreRows" type="button" hidden>সব লেনদেন দেখুন</button></section>
+<section hidden><h2>কে কত টাকা দিয়েছে</h2>
+  <div id="senders"></div>
 </section>
-<div class="ctitle">বিশ্লেষণ ও রিপোর্ট</div>
-<details class="card"><summary>হিসাব-নিকাশ</summary>
+</div>
+<div id="viewReport" hidden data-rp="m">
+<div class="vhead"><h2>রিপোর্ট</h2></div>
+<div class="seg" id="rpseg"><button type="button" class="n" data-rp="m" aria-pressed="true">এই মাস</button><button type="button" class="n" data-rp="y" aria-pressed="false">বছর</button><button type="button" class="n" data-rp="w" aria-pressed="false">সম্পদ</button></div>
+<section class="rp rp-m"><h2>হিসাব-নিকাশ</h2>
   <dl id="stats"></dl>
-</details><details class="card"><summary>কোথায় কত গেল</summary>
+</section>
+<section class="rp rp-m"><h2>কোথায় কত গেল</h2>
   <div id="cats"></div>
-</details><details class="card"><summary>বার্ষিক রিপোর্ট</summary>
+</section>
+<section class="rp rp-m"><h2>আজ ও শেষ ৭ দিন</h2>
+  <div id="rwk"></div>
+</section>
+<section class="rp rp-y"><h2>বার্ষিক রিপোর্ট</h2>
   <select id="ryear" style="width:auto;margin-bottom:10px" aria-label="বছর"></select>
   <div class="empty" style="padding:0 0 6px"><span class="in">■ জমা</span> &nbsp; <span class="out">■ খরচ</span> (মাস ১ থেকে ১২)</div>
   <div id="rbars"></div>
   <div id="rsav" style="margin-top:12px"></div>
   <div id="rtab" style="margin-top:10px"></div>
   <div id="rsum" style="font-weight:600;margin-top:8px"></div>
-</details><details class="card"><summary>আজ ও শেষ ৭ দিন</summary>
-  <div id="rwk"></div>
-</details><details class="card"><summary>মোট সম্পদ ও দায়</summary>
+</section>
+<section class="rp rp-w"><h2>মোট সম্পদ ও দায়</h2>
   <div id="rnw"></div>
-</details><section hidden><h2>কে কত টাকা দিয়েছে</h2>
-  <div id="senders"></div>
 </section>
 </div>
 <div id="viewMb" hidden>
 <div class="vhead"><h2>মোবাইল ব্যাংকিং</h2><select id="mMonth" class="month" aria-label="মাস বাছাই"></select></div>
 <div class="sum"><div><small>পেলাম</small><b class="in" id="mIn">৳ ০</b></div><div><small>পাঠালাম</small><b class="out" id="mOut">৳ ০</b></div><div><small>নেট</small><b id="mNet">৳ ০</b></div></div>
-<details class="card" id="mFormD"><summary>নতুন এন্ট্রি লিখুন</summary>
+<details class="card" id="mFormD"><summary>নতুন এন্ট্রি লিখুন</summary><summary>নতুন এন্ট্রি লিখুন</summary>
     <div class="seg"><button type="button" class="i" id="mbIn" aria-pressed="true">টাকা পেলাম</button><button type="button" class="e" id="mbOut" aria-pressed="false">টাকা পাঠালাম</button></div>
     <div class="grid">
       <div><label for="mParty" id="mPartyL">কে দিয়েছে</label><input id="mParty" type="text" maxlength="40" placeholder="নাম বা নম্বর"></div>
@@ -176,26 +184,21 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     <button class="btn" id="mAdd" type="button">সংরক্ষণ করুন</button>
     <button class="btn alt" id="mCancel" type="button" hidden>এডিট বাতিল</button>
     <div class="msg" id="mErr" role="alert"></div>
-  </details><section><h2>মাধ্যম অনুযায়ী ব্যালেন্স</h2>
+  </details>
+<section><h2>লেনদেন</h2><input id="mQ" type="search" placeholder="খুঁজুন: নাম, মাধ্যম, কিসের জন্য বা টাকা" style="margin-bottom:8px"><ul id="mList"></ul><button class="btn alt" id="mCsv" type="button">এক্সেলের জন্য সিএসভি নামান</button>
+    <div class="msg" id="mMsg" role="alert"></div></section>
+<details class="card"><summary><span>মাধ্যম অনুযায়ী ব্যালেন্স<small>বিকাশ, নগদ, রকেট ইত্যাদি</small></span></summary>
     <div id="mMedia"></div>
     <details class="flt"><summary>শুরুর ব্যালেন্স বসান</summary><div class="grid" style="margin-top:10px"><div><label for="oVia">মাধ্যম</label><select id="oVia"><option>বিকাশ</option><option>নগদ</option><option>রকেট</option><option>উপায়</option><option>ব্যাংক</option><option>হাতে নগদ</option></select></div><div><label for="oAmt">শুরুর ব্যালেন্স (৳)</label><input id="oAmt" type="text" inputmode="decimal" placeholder="০"></div></div>
     <button class="btn alt" id="oSet" type="button">শুরুর ব্যালেন্স বসান</button>
     <div class="empty" style="padding-top:4px">লেখা শুরুর আগে অ্যাকাউন্টে যত টাকা ছিল সেটা দিন। তাহলে ব্যালেন্স = শুরু + পেলাম − পাঠালাম। শূন্য দিলে মুছে যাবে।</div></details>
-  </section>
-<section><h2>লেনদেনের তালিকা</h2>
-    <input id="mQ" type="search" placeholder="খুঁজুন: নাম, মাধ্যম, কিসের জন্য বা টাকা" style="margin-bottom:8px">
-    <div class="empty" style="padding:0 0 6px;font-size:.85rem">লাইনে ট্যাপ করলে বাটনগুলো আসবে।</div>
-    <ul id="mList"></ul>
-    <button class="btn alt" id="mCsv" type="button">এক্সেলের জন্য সিএসভি নামান</button>
-    <div class="msg" id="mMsg" role="alert"></div>
-  </section>
-<details class="card"><summary>কার কাছ থেকে কত পেলাম</summary>
+  </details><details class="card"><summary><span>কার কাছ থেকে কত পেলাম<small>প্রত্যেকের মোট</small></span></summary>
     <div id="mSenders"></div>
   </details></div>
 <div id="viewDb" hidden>
 <div class="vhead"><h2>দেনা-পাওনা</h2></div>
 <div class="sum"><div><small>মোট পাওনা</small><b class="in" id="dGet">৳ ০</b></div><div><small>মোট দেনা</small><b class="out" id="dGive">৳ ০</b></div><div><small>নেট</small><b id="dNet">৳ ০</b></div></div>
-<details class="card" id="dFormD"><summary>নতুন হিসাব লিখুন</summary>
+<details class="card" id="dFormD"><summary>নতুন হিসাব লিখুন</summary><summary>নতুন হিসাব লিখুন</summary>
     <div class="seg"><button type="button" class="i" id="dbGet" aria-pressed="true">পাব (আমার পাওনা)</button><button type="button" class="e" id="dbGive" aria-pressed="false">দেব (আমার দেনা)</button></div>
     <div class="grid">
       <div><label for="dPerson" id="dPersonL">কার কাছে পাব</label><input id="dPerson" type="text" maxlength="40" placeholder="নাম"></div>
@@ -206,19 +209,18 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     <button class="btn" id="dAdd" type="button">সংরক্ষণ করুন</button>
     <button class="btn alt" id="dCancel" type="button" hidden>এডিট বাতিল</button>
     <div class="msg" id="dErr" role="alert"></div>
-  </details><section><h2>ব্যক্তি অনুযায়ী বাকি</h2>
+  </details>
+<section><h2>তালিকা</h2><select id="dFilter" style="margin-bottom:8px"><option value="all">সব</option><option value="open">শুধু বাকি আছে</option><option value="done">সম্পূর্ণ পরিশোধ</option></select><input id="dQ" type="search" placeholder="খুঁজুন: নাম, বিবরণ বা টাকা" style="margin-bottom:8px"><ul id="dList"></ul></section>
+<details class="card"><summary><span>ব্যক্তি অনুযায়ী বাকি<small>কার কাছে কত</small></span></summary>
     <div id="dPeople"></div>
-  </section>
-<section><h2>তালিকা</h2>
-    <select id="dFilter" style="margin-bottom:8px"><option value="all">সব</option><option value="open">শুধু বাকি আছে</option><option value="done">সম্পূর্ণ পরিশোধ</option></select>
-    <input id="dQ" type="search" placeholder="খুঁজুন: নাম, বিবরণ বা টাকা" style="margin-bottom:8px">
-    <div class="empty" style="padding:0 0 6px;font-size:.85rem">লাইনে ট্যাপ করলে বাটনগুলো আসবে।</div>
-    <ul id="dList"></ul>
-  </section>
-</div>
+  </details></div>
 <div id="viewMore" hidden>
-<div class="vhead"><h2>আরও</h2></div>
-<details class="card" open><summary>ব্যাকআপ ও নিরাপত্তা</summary>
+<div class="vhead"><h2>সেটিংস</h2></div>
+<details class="card"><summary><span>মাসিক বিবরণী<small>প্রিন্ট বা পিডিএফ</small></span></summary>
+  <div class="empty" style="padding-top:0">মাসের সব লেনদেন একটা ছাপার উপযোগী ছকে, ব্যবসার নাম ও ঠিকানাসহ।</div>
+  <div class="grid"><div><label for="stype">কোন হিসাব</label><select id="stype"><option value="main">হিসাবের খাতা</option><option value="mb">মোবাইল ব্যাংকিং</option></select></div><div><label for="smonth">মাস</label><select id="smonth"></select></div></div>
+  <button class="btn" id="sOpen" type="button">বিবরণী খুলুন</button>
+</details><details class="card"><summary><span>ব্যাকআপ ও পুনরুদ্ধার<small>ডেটা নামান বা ফিরিয়ে আনুন</small></span></summary>
   <div class="empty" style="padding-top:0">হিসাব শুধু এই ব্রাউজারে জমা থাকে, তাই মাঝে মাঝে ব্যাকআপ নিন।</div>
   <div class="mbtns" style="flex-wrap:wrap;margin-top:8px">
     <button class="btn alt" id="bk" type="button" style="margin-top:0;flex:1">ব্যাকআপ নামান</button>
@@ -227,23 +229,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   </div>
   <input id="rsf" type="file" accept=".json,application/json" hidden>
   <div class="msg" id="bmsg" role="alert"></div>
-  <h2 style="margin-top:18px">রঙের ধরন</h2>
-  <select id="themeSel"><option value="auto">স্বয়ংক্রিয় (ফোনের মতো)</option><option value="light">হালকা</option><option value="dark">গাঢ়</option></select>
-  <h2 style="margin-top:18px">পিন লক</h2>
-  <input id="pinNew" type="password" inputmode="numeric" maxlength="6" placeholder="৪ থেকে ৬ সংখ্যার পিন" autocomplete="new-password">
-  <div class="mbtns" style="margin-top:8px"><button class="btn alt" id="pinSet" type="button">পিন সেট করুন</button><button class="btn alt" id="pinOff" type="button">পিন বন্ধ করুন</button></div>
-  <div class="msg" id="pinMsg" role="alert"></div>
-  <div class="empty" style="padding-top:0">এটা পর্দার তালা, ডেটা এনক্রিপ্ট করে না।</div>
-  <h2 style="margin-top:18px">ট্র্যাশ (মুছে ফেলা হিসাব)</h2>
-  <ul id="trashList"></ul>
-  <h2 style="margin-top:18px">পরিবর্তনের ইতিহাস</h2>
-  <ul id="logList"></ul>
-</details><details class="card" open><summary>মাসিক বিবরণী (প্রিন্ট বা পিডিএফ)</summary>
-  <div class="empty" style="padding-top:0">মাসের সব লেনদেন একটা ছাপার উপযোগী ছকে, ব্যবসার নাম ও ঠিকানাসহ।</div>
-  <div class="grid"><div><label for="stype">কোন হিসাব</label><select id="stype"><option value="main">হিসাবের খাতা</option><option value="mb">মোবাইল ব্যাংকিং</option></select></div><div><label for="smonth">মাস</label><select id="smonth"></select></div></div>
-  <button class="btn" id="sOpen" type="button">বিবরণী খুলুন</button>
-</details>
-<details class="card"><summary>নিয়মিত মাসিক খরচ</summary>
+  </details><details class="card"><summary><span>নিয়মিত মাসিক খরচ<small>প্রতি মাসে নিজে থেকে যোগ হবে</small></span></summary>
   <div class="empty" style="padding-top:0">প্রতি মাসের নির্দিষ্ট তারিখে খরচটা নিজে থেকে যোগ হবে (পেজ খুললে)।</div>
   <div class="grid">
     <div><label for="rCat">ক্যাটাগরি</label><select id="rCat"></select></div>
@@ -254,9 +240,20 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   <button class="btn alt" id="rAdd" type="button">নিয়মিত খরচ যোগ করুন</button>
   <div class="msg" id="rErr" role="alert"></div>
   <ul id="rList"></ul>
+</details><details class="card"><summary><span>পিন লক<small>পেজ খুলতে পিন</small></span></summary>
+  <input id="pinNew" type="password" inputmode="numeric" maxlength="6" placeholder="৪ থেকে ৬ সংখ্যার পিন" autocomplete="new-password">
+  <div class="mbtns" style="margin-top:8px"><button class="btn alt" id="pinSet" type="button">পিন সেট করুন</button><button class="btn alt" id="pinOff" type="button">পিন বন্ধ করুন</button></div>
+  <div class="msg" id="pinMsg" role="alert"></div>
+  <div class="empty" style="padding-top:0">এটা পর্দার তালা, ডেটা এনক্রিপ্ট করে না।</div>
+  </details><details class="card"><summary><span>রঙের ধরন<small>হালকা বা গাঢ়</small></span></summary>
+  <select id="themeSel"><option value="auto">স্বয়ংক্রিয় (ফোনের মতো)</option><option value="light">হালকা</option><option value="dark">গাঢ়</option></select>
+  </details><details class="card"><summary><span>ট্র্যাশ<small>মুছে ফেলা হিসাব ফিরিয়ে আনুন</small></span></summary>
+  <ul id="trashList"></ul>
+  </details><details class="card"><summary><span>পরিবর্তনের ইতিহাস<small>কী কখন বদলেছে</small></span></summary>
+  <ul id="logList"></ul>
 </details></div>
 </div>
-<nav class="nav" aria-label="প্রধান মেনু"><button type="button" id="tMain" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>হিসাব</button><button type="button" id="tMb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>মোবাইল ব্যাংক</button><button type="button" id="tDb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>দেনা-পাওনা</button><button type="button" id="tMore" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>আরও</button></nav>
+<nav class="nav" aria-label="প্রধান মেনু"><button type="button" id="tMain" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>হিসাব</button><button type="button" id="tReport" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>রিপোর্ট</button><button type="button" id="tMb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>মোবাইল</button><button type="button" id="tDb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>পাওনা</button><button type="button" id="tMore" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>সেটিংস</button></nav>
 <button type="button" class="fab" id="fab" aria-label="নতুন এন্ট্রি" title="নতুন এন্ট্রি">＋</button>
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-label="নতুন এন্ট্রি"><div class="sheetbox"><div class="sheethead"><h2>নতুন এন্ট্রি</h2><button type="button" class="x" id="sheetX" aria-label="বন্ধ করুন">✕</button></div>
   <div class="seg">
@@ -315,32 +312,23 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
 
 <div id="stmt" class="memo" style="z-index:55" hidden role="dialog" aria-modal="true" aria-label="মাসিক বিবরণী"><div class="stmt-box" id="stmtBody"></div></div>
 
-<div id="memo" class="memo" hidden role="dialog" aria-modal="true" aria-label="মেমো">
-  <div class="mbox">
-    <label for="mtitle">মেমোর নাম বা শিরোনাম</label>
-    <input id="mtitle" type="text" maxlength="40" placeholder="হিসাবের খাতা">
-    <label for="mlogo" style="margin-top:10px">মাঝখানের লোগোর নাম (খালি রাখলে লোগো থাকবে না)</label>
-    <input id="mlogo" type="text" maxlength="14" placeholder="নাজমুল">
-    <details class="flt"><summary>রসিদের ধাঁচ ও ব্যবসার তথ্য</summary>
-      <label for="mstyle">রসিদের ধাঁচ</label>
-      <select id="mstyle"><option value="pro">প্রফেশনাল (ইনভয়েস)</option><option value="alp">আলপনা (রঙিন)</option></select>
-      <label for="mAddr" style="margin-top:8px">ঠিকানা (ঐচ্ছিক)</label>
-      <input id="mAddr" type="text" maxlength="70" placeholder="যেমন: ১২ নং রোড, চট্টগ্রাম">
-      <label for="mPhone" style="margin-top:8px">ফোন বা ইমেইল (ঐচ্ছিক)</label>
-      <input id="mPhone" type="text" maxlength="40" placeholder="যেমন: ০১৭xxxxxxxx">
-    </details>
-    <label for="msig" style="margin-top:10px">সিগনেচার</label>
-    <select id="msig"><option value="en">ইংরেজি — NAZMUL</option><option value="bn">আমার সিগনেচার (আঁকা বা ছবি)</option><option value="none">সিগনেচার ছাড়া</option></select>
+<div id="memo" class="memo" hidden role="dialog" aria-modal="true" aria-label="রসিদ"><div class="mbox">
+  <div class="mcv"><canvas id="mcanvas"></canvas></div>
+  <div class="mbtns" style="flex-wrap:wrap"><button class="btn" id="msave" type="button" style="flex:1 1 22%;width:auto">ছবি</button><button class="btn" id="mpdf" type="button" style="flex:1 1 22%;width:auto">পিডিএফ</button><button class="btn" id="mshare" type="button" style="flex:1 1 22%;width:auto">শেয়ার</button><button class="btn" id="mprint" type="button" style="flex:1 1 22%;width:auto">প্রিন্ট</button></div>
+  <div class="msg" id="mmsg" role="alert"></div>
+  <details class="flt"><summary>সাজ, ব্যবসার তথ্য ও সিগনেচার</summary>
+    <label for="mstyle">রসিদের ধাঁচ</label><select id="mstyle"><option value="pro">প্রফেশনাল (ইনভয়েস)</option><option value="alp">আলপনা (রঙিন)</option></select>
+    <label for="mlogo" style="margin-top:8px">ব্যবসা বা লোগোর নাম</label><input id="mlogo" type="text" maxlength="14" placeholder="নাজমুল">
+    <label for="mtitle" style="margin-top:8px">শিরোনাম (আলপনা ধাঁচে)</label><input id="mtitle" type="text" maxlength="40" placeholder="হিসাবের খাতা">
+    <label for="mAddr" style="margin-top:8px">ঠিকানা</label><input id="mAddr" type="text" maxlength="70" placeholder="যেমন: ১২ নং রোড, চট্টগ্রাম">
+    <label for="mPhone" style="margin-top:8px">ফোন বা ইমেইল</label><input id="mPhone" type="text" maxlength="40" placeholder="যেমন: ০১৭xxxxxxxx">
+    <label for="msig" style="margin-top:8px">সিগনেচার</label><select id="msig"><option value="en">ইংরেজি — NAZMUL</option><option value="bn">আমার সিগনেচার (আঁকা বা ছবি)</option><option value="none">সিগনেচার ছাড়া</option></select>
     <button class="btn alt" id="sigEdit" type="button" style="margin-top:8px">সিগনেচার বদলান (আঁকুন বা ছবি দিন)</button>
-    <label for="psize" style="margin-top:10px">প্রিন্টের মাপ</label>
-    <select id="psize"><option value="a4">এ৪ কাগজ</option><option value="small">ছোট রসিদ (৮০ মিমি)</option></select>
-    <div class="mcv"><canvas id="mcanvas"></canvas></div>
-    <div class="mbtns" style="flex-wrap:wrap"><button class="btn" id="msave" type="button" style="flex:1 1 40%;width:auto">জেপিজি</button><button class="btn" id="mpng" type="button" style="flex:1 1 40%;width:auto">পিএনজি</button><button class="btn" id="mpdf" type="button" style="flex:1 1 40%;width:auto">পিডিএফ</button><button class="btn" id="mshare" type="button" style="flex:1 1 40%;width:auto">শেয়ার</button><button class="btn" id="mprint" type="button" style="flex:1 1 40%;width:auto">প্রিন্ট</button><button class="btn alt" id="mclose" type="button" style="flex:1 1 100%;width:auto">বন্ধ করুন</button></div>
-    <div class="msg" id="mmsg" role="alert"></div>
-    <p class="empty">"প্রিন্ট" চাপলে শুধু এই মেমোটাই ছাপা হবে। পিডিএফ চাইলে প্রিন্টের পর্দায় "পিডিএফ হিসেবে সংরক্ষণ" বাছুন।</p>
-  </div>
-</div>
-
+    <label for="psize" style="margin-top:8px">প্রিন্টের মাপ</label><select id="psize"><option value="a4">এ৪ কাগজ</option><option value="small">ছোট রসিদ (৮০ মিমি)</option></select>
+    <button class="btn alt" id="mpng" type="button" style="margin-top:8px">পিএনজি ছবি নামান</button>
+  </details>
+  <button class="btn alt" id="mclose" type="button">বন্ধ করুন</button>
+</div></div>
 <script>
 (function(){
   var KEY="hishab:v1",BKEY="hishab:budget",state=[],budget=0,type="exp",sureId=null;
@@ -436,7 +424,9 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     var sk=Object.keys(sm).sort(function(a,b){return sm[b].t-sm[a].t});
     $("senders").innerHTML=sk.length?sk.map(function(k){return '<div class="bar" style="grid-template-columns:1fr auto"><span>'+esc(k)+' <small style="color:var(--muted)">'+bn(sm[k].c)+' বার</small></span><b class="in">'+tk(sm[k].t)+'</b></div>';}).join(""):'<div class="empty">এ মাসে কোনো জমা লেখা হয়নি।</div>';
     var qv=normQ($("q").value),base=$("qAll").checked?state.slice().sort(function(a,b){return b.date.localeCompare(a.date)||b.id-a.id}):rows;var lrows=base.filter(function(x){if($("fType").value!=="all"&&x.type!==$("fType").value)return false;if($("fCat").value!=="all"&&x.cat!==$("fCat").value)return false;return !qv||[x.cat,x.note,x.shop,x.from,x.date,String(x.amount)].join(" ").toLowerCase().indexOf(qv)>-1;});
-    $("list").innerHTML=lrows.length?lrows.map(function(x){
+    var filt=qv||$("qAll").checked||$("fType").value!=="all"||$("fCat").value!=="all",vrows=(filt||showAll)?lrows:lrows.slice(0,10);
+    $("moreRows").hidden=!(!filt&&!showAll&&lrows.length>10);$("moreRows").textContent="সব "+bn(lrows.length)+"টি লেনদেন দেখুন";
+    $("list").innerHTML=vrows.length?vrows.map(function(x){
       var d=new Date(x.date+"T00:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short"}),sure=sureId===x.id;
       return '<li'+(sureId===x.id?' class="open"':'')+'><input type="checkbox" data-sel="'+x.id+'"'+(selSet[x.id]?" checked":"")+' aria-label="বাছাই" style="width:auto"><div class="t"><b>'+x.cat+'</b> <small style="color:var(--muted)">'+(x.type==="inc"?"জ-":"খ-")+bn(x.sn||0)+'</small><span>'+d+(x.from?" — "+esc(x.from)+" ("+esc(x.via||"")+(x.time?", "+bt(x.time):"")+")":"")+(x.shop?" — "+esc(x.shop):"")+(x.note?" — "+esc(x.note):"")+(x.items&&x.items.length?" — "+bn(x.items.length)+"টি পণ্য":"")+'</span></div><div class="a '+(x.type==="inc"?"in":"out")+'">'+(x.type==="inc"?"+":"−")+tk(x.amount)+'</div><button class="del" data-edit="'+x.id+'">এডিট</button><button class="del" data-copy="'+x.id+'">কপি</button><button class="del mm" data-memo="'+x.id+'">মেমো</button><button class="del'+(sure?" sure":"")+'" data-id="'+x.id+'">'+(sure?"নিশ্চিত?":"মুছুন")+'</button></li>';
     }).join(""):'<div class="empty">কোনো লেনদেন নেই। উপরে প্রথম হিসাবটা লিখে ফেলুন।</div>';updSel(lrows.length);rRender();
@@ -746,12 +736,12 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   function ensureMsn(){["in","out"].forEach(function(t){var mx=0;mb.forEach(function(s){if(s.type===t&&s.sn>mx)mx=s.sn;});mb.filter(function(s){return s.type===t&&!s.sn}).sort(function(a,b){return a.id-b.id}).forEach(function(s){s.sn=++mx;});});}
   function msave(){ensureMsn();try{localStorage.setItem(MK,JSON.stringify(mb));}catch(e){}}
   function showTab(t){
-    $("viewMain").hidden=t!=="main";$("viewMb").hidden=t!=="mb";$("viewDb").hidden=t!=="db";$("viewMore").hidden=t!=="more";$("fab").hidden=t!=="main";window.scrollTo(0,0);
-    $("tMain").setAttribute("aria-pressed",t==="main");$("tMb").setAttribute("aria-pressed",t==="mb");$("tDb").setAttribute("aria-pressed",t==="db");$("tMore").setAttribute("aria-pressed",t==="more");
-    document.querySelector("header.top").hidden=t!=="main";
+    $("viewMain").hidden=t!=="main";$("viewMb").hidden=t!=="mb";$("viewDb").hidden=t!=="db";$("viewMore").hidden=t!=="more";$("viewReport").hidden=t!=="report";$("fab").hidden=t!=="main";window.scrollTo(0,0);
+    $("tMain").setAttribute("aria-pressed",t==="main");$("tMb").setAttribute("aria-pressed",t==="mb");$("tDb").setAttribute("aria-pressed",t==="db");$("tMore").setAttribute("aria-pressed",t==="more");$("tReport").setAttribute("aria-pressed",t==="report");
+    document.querySelector("header.top").hidden=!(t==="main"||t==="report");
     if(t==="mb")mRender();if(t==="db")dRender();
   }
-  $("tMain").onclick=function(){showTab("main")};$("tMb").onclick=function(){showTab("mb")};$("tDb").onclick=function(){showTab("db")};$("tMore").onclick=function(){sMonths();showTab("more")};
+  $("tMain").onclick=function(){showTab("main")};$("tMb").onclick=function(){showTab("mb")};$("tDb").onclick=function(){showTab("db")};$("tMore").onclick=function(){sMonths();showTab("more")};$("tReport").onclick=function(){showTab("report")};
   function mType(t){mtype=t;$("mbIn").setAttribute("aria-pressed",t==="in");$("mbOut").setAttribute("aria-pressed",t==="out");$("mPartyL").textContent=t==="in"?"কে দিয়েছে":"কাকে পাঠালাম";}
   $("mbIn").onclick=function(){mType("in")};$("mbOut").onclick=function(){mType("out")};
   function nowHM(){var d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
@@ -1454,6 +1444,9 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   };
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("stmt").hidden){$("stmt").hidden=true;document.body.classList.remove("stmt-open");}});
   sMonths();
+  var showAll=false;
+  $("moreRows").onclick=function(){showAll=true;render();};
+  $("rpseg").onclick=function(e){var b=e.target.closest("[data-rp]");if(!b)return;$("viewReport").dataset.rp=b.dataset.rp;[].forEach.call(document.querySelectorAll("#rpseg button"),function(x){x.setAttribute("aria-pressed",x===b);});};
   var mDup="",dEditId=null;
   $("fCat").innerHTML='<option value="all">সব ক্যাটাগরি</option>'+allCats.map(function(c){return "<option>"+c+"</option>"}).join("");
   $("fType").onchange=render;$("fCat").onchange=render;$("qAll").onchange=render;
