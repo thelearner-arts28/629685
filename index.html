@@ -89,7 +89,7 @@ li .a{font-weight:700;white-space:nowrap}
 #list li:not(.open)>.del,#mList li:not(.open)>.del,#dList li:not(.open)>.del,#dList li:not(.open) .hist{display:none}
 #list li.open,#mList li.open,#dList li.open{background:var(--page);border-radius:14px;padding-left:10px;padding-right:10px}
 li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:0}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--rule);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(16,24,40,.06)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:600px;border-radius:18px 18px 0 0;border:1px solid var(--rule);border-bottom:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--rule);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(16,24,40,.06)}
 .nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:.72rem;color:var(--muted);padding:6px 1px;cursor:pointer;border-radius:12px}
 .nav button[aria-pressed="true"]{color:var(--pen);font-weight:700;background:var(--page)}
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -127,6 +127,8 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes bootout{to{opacity:0;visibility:hidden}}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--page);padding:10px 18px;border-radius:24px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:70;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:360px){h1{font-size:1.35rem}.brand{width:42px;height:42px}header.top small{font-size:.75rem}}
+header.top.compact>div{display:none}header.top.compact{justify-content:flex-end}
 @media (max-width:480px){dl{grid-template-columns:1fr}.sum b{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){.boot i{animation:none}.toast{transition:none}}
 @media print{body.stmt-open .paper,body.stmt-open .nav,body.stmt-open .fab{display:none!important}body.stmt-open #stmt{position:static;display:block;background:#fff;padding:0;overflow:visible}#stmt .stmt-box{max-width:none;padding:0;border-radius:0}#stmt .nopr{display:none!important}.stmt-box th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.stmt-box tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.nav,.fab,.sheet,.toast,.boot{display:none!important}.memo-open .paper{display:none}.memo-open .memo{position:static;display:block;background:#fff;padding:0;overflow:visible}.mbox{background:#fff;padding:0;max-width:none}.memo label,.memo input,.memo select,.memo .mbtns,.memo .empty,.memo .msg{display:none}.mcv{max-width:440px;margin:0 auto}}
@@ -439,7 +441,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     $("list").innerHTML=vrows.length?vrows.map(function(x){
       var d=new Date(x.date+"T00:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short"}),sure=sureId===x.id;
       return '<li'+(sureId===x.id?' class="open"':'')+'><input type="checkbox" data-sel="'+x.id+'"'+(selSet[x.id]?" checked":"")+' aria-label="বাছাই" style="width:auto"><div class="t"><b>'+x.cat+'</b> <small style="color:var(--muted)">'+(x.type==="inc"?"জ-":"খ-")+bn(x.sn||0)+'</small><span>'+d+(x.from?" — "+esc(x.from)+" ("+esc(x.via||"")+(x.time?", "+bt(x.time):"")+")":"")+(x.shop?" — "+esc(x.shop):"")+(x.note?" — "+esc(x.note):"")+(x.items&&x.items.length?" — "+bn(x.items.length)+"টি পণ্য":"")+'</span></div><div class="a '+(x.type==="inc"?"in":"out")+'">'+(x.type==="inc"?"+":"−")+tk(x.amount)+'</div><button class="del" data-edit="'+x.id+'">এডিট</button><button class="del" data-copy="'+x.id+'">কপি</button><button class="del mm" data-memo="'+x.id+'">মেমো</button><button class="del'+(sure?" sure":"")+'" data-id="'+x.id+'">'+(sure?"নিশ্চিত?":"মুছুন")+'</button></li>';
-    }).join(""):'<div class="empty">কোনো লেনদেন নেই। উপরে প্রথম হিসাবটা লিখে ফেলুন।</div>';updSel(lrows.length);rRender();
+    }).join(""):'<div class="empty">'+(filt?"এই খোঁজ বা ছাঁকনিতে কিছু মেলেনি।":"এখনো কোনো হিসাব লেখা হয়নি। নিচের ডানের ＋ বাটন চেপে প্রথম হিসাবটা লিখুন।")+'</div>';updSel(lrows.length);rRender();
   }
 
   $("add").onclick=function(){
@@ -536,7 +538,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("memo").hidden)closeMemo();});
   $("mtitle").oninput=function(){try{localStorage.setItem("hishab:mtitle",this.value);}catch(e){}drawMemo();};
   $("msave").onclick=function(){
-    if(!dl){$("mmsg").textContent="এই ভিউতে ডাউনলোড চালু নেই। পেজটি ব্রাউজারে বা ক্লড অ্যাপে খুলে চেষ্টা করুন।";return;}
+    if(!dl){$("mmsg").textContent="ডাউনলোড চালু করা যায়নি। অন্য ব্রাউজারে চেষ্টা করুন।";return;}
     var url=$("mcanvas").toDataURL("image/jpeg",0.92),bin=atob(url.split(",")[1]),u=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     $("mmsg").textContent="";
@@ -697,7 +699,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   $("cancelEdit").onclick=function(){stopEdit();draft=[];renderDraft();$("amount").value="";$("note").value="";$("shop").value="";};
   function bmsg(t,ok){$("bmsg").style.color=ok?"var(--in)":"var(--out)";$("bmsg").textContent=t;}
   function saveText(name,text){
-    if(!dl){bmsg("এই ভিউতে ডাউনলোড চালু নেই।");return;}
+    if(!dl){bmsg("ডাউনলোড চালু করা যায়নি।");return;}
     dl.save({filename:name,data:new TextEncoder().encode(text)}).then(function(){bmsg("ফাইল সংরক্ষণ হয়েছে।",1);},function(err){if(!err||err.code!=="declined")bmsg("সংরক্ষণ করা গেল না।");});
   }
   $("bk").onclick=function(){try{localStorage.setItem("hishab:lastbk",String(Date.now()));}catch(e){}bkCheck();saveText("hishab-backup-"+todayStr+".json",JSON.stringify({v:1,budget:budget,entries:state,mobile:mb,debts:dts,recs:recs,mopen:mopen}));};
@@ -748,7 +750,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   function showTab(t){
     $("viewMain").hidden=t!=="main";$("viewMb").hidden=t!=="mb";$("viewDb").hidden=t!=="db";$("viewMore").hidden=t!=="more";$("viewReport").hidden=t!=="report";$("fab").hidden=t!=="main";window.scrollTo(0,0);
     $("tMain").setAttribute("aria-pressed",t==="main");$("tMb").setAttribute("aria-pressed",t==="mb");$("tDb").setAttribute("aria-pressed",t==="db");$("tMore").setAttribute("aria-pressed",t==="more");$("tReport").setAttribute("aria-pressed",t==="report");
-    document.querySelector("header.top").hidden=!(t==="main"||t==="report");
+    document.querySelector("header.top").hidden=!(t==="main"||t==="report");document.querySelector("header.top").classList.toggle("compact",t==="report");
     if(t==="mb")mRender();if(t==="db")dRender();
   }
   $("tMain").onclick=function(){showTab("main")};$("tMb").onclick=function(){showTab("mb")};$("tDb").onclick=function(){showTab("db")};$("tMore").onclick=function(){sMonths();showTab("more")};$("tReport").onclick=function(){showTab("report")};
@@ -802,7 +804,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
     mMonthsBuild(date.slice(0,7));mRender();
   };
   $("mCsv").onclick=function(){
-    if(!dl){$("mMsg").style.color="var(--out)";$("mMsg").textContent="এই ভিউতে ডাউনলোড চালু নেই।";return;}
+    if(!dl){$("mMsg").style.color="var(--out)";$("mMsg").textContent="ডাউনলোড চালু করা যায়নি।";return;}
     function q(s){return '"'+String(s==null?"":s).replace(/"/g,'""')+'"';}
     var out=["তারিখ,সময়,ধরন,কে / কাকে,মাধ্যম,কিসের জন্য,টাকা,ট্রানজেকশন আইডি"];
     mb.slice().sort(function(a,b){return (a.date+(a.time||"")).localeCompare(b.date+(b.time||""))||a.id-b.id}).forEach(function(x){out.push([x.date,x.time||"",x.type==="in"?"পেলাম":"পাঠালাম",x.party,x.via,x.purpose||"",x.amount,x.trx||""].map(q).join(","));});
@@ -914,7 +916,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   function toU8(url){var bin=atob(url.split(",")[1]),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
   function mnote(t,ok){$("mmsg").style.color=ok?"var(--in)":"var(--out)";$("mmsg").textContent=t;}
   function saveBytes(u,name){
-    if(!dl){mnote("এই ভিউতে ডাউনলোড চালু নেই।");return;}
+    if(!dl){mnote("ডাউনলোড চালু করা যায়নি।");return;}
     dl.save({filename:name,data:u}).then(function(){mnote("সংরক্ষণ হয়েছে।",1);},function(err){if(!err||err.code!=="declined")mnote("সংরক্ষণ করা গেল না।");});
   }
   function makePdf(jpg,w,h){
@@ -1462,7 +1464,7 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   function mixHex(h,w){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function m(c){return Math.round(c+(255-c)*w);}return "#"+[m(r),m(g),m(b)].map(function(c){return ("0"+c.toString(16)).slice(-2)}).join("");}
   function applyPal(){
     var P=curPal(),r=document.documentElement;
-    r.style.setProperty("--pen",isDark()?mixHex(P.pen,.45):P.pen);r.style.setProperty("--g1",P.g[0]);r.style.setProperty("--g2",P.g[1]);r.style.setProperty("--g3",P.g[2]);r.setAttribute("data-pal",P.id);if(P.fab){r.style.setProperty("--fab",P.fab);r.style.setProperty("--fabc",P.fabc);}else{r.style.removeProperty("--fab");r.style.removeProperty("--fabc");}
+    r.style.setProperty("--pen",isDark()?(P.fab||mixHex(P.pen,.45)):P.pen);r.style.setProperty("--g1",P.g[0]);r.style.setProperty("--g2",P.g[1]);r.style.setProperty("--g3",P.g[2]);r.setAttribute("data-pal",P.id);if(P.fab){r.style.setProperty("--fab",P.fab);r.style.setProperty("--fabc",P.fabc);}else{r.style.removeProperty("--fab");r.style.removeProperty("--fabc");}
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",P.pen);
     [].forEach.call(document.querySelectorAll("#swatches .sw"),function(b){b.setAttribute("aria-pressed",b.dataset.id===P.id);});
     if($("palName"))$("palName").textContent="বর্তমান: "+P.n;
@@ -1582,6 +1584,12 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
   $("mlogoimg").checked=bizGet("hishab:logoimg","1")==="1";
   $("mlogoimg").onchange=function(){try{localStorage.setItem("hishab:logoimg",this.checked?"1":"0");}catch(e){}drawMemo();};
   function useLogoImg(){return $("mlogoimg").checked&&logoImg.complete&&logoImg.naturalWidth>0;}
+  ["date","mDate","dDate"].forEach(function(id){
+    var inp=$(id),el=document.createElement("div");el.className="hint";el.style.marginTop="2px";inp.parentNode.appendChild(el);
+    function up(){var t=inp.value?new Date(inp.value+"T00:00:00").toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";if(el.textContent!==t)el.textContent=t;}
+    inp.addEventListener("change",up);inp.addEventListener("input",up);setInterval(up,500);up();
+  });
+  (function(){var lb=$("lock").querySelector(".mbox");if(lb){lb.style.textAlign="center";lb.insertAdjacentHTML("afterbegin",'<img alt="" src="'+LOGO_SRC+'" style="width:92px;height:92px;border-radius:50%;display:block;margin:0 auto 10px;box-shadow:0 4px 18px rgba(6,19,43,.3)">');}})();
   var mDup="",dEditId=null;
   $("fCat").innerHTML='<option value="all">সব ক্যাটাগরি</option>'+allCats.map(function(c){return "<option>"+c+"</option>"}).join("");
   $("fType").onchange=render;$("fCat").onchange=render;$("qAll").onchange=render;
