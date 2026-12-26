@@ -100,6 +100,21 @@ li>input[type=checkbox]{width:20px;height:20px;padding:0}.mbtns .btn{margin-top:
 :root[data-pal="logo"] .hero{box-shadow:inset 0 0 0 1.5px rgba(245,179,1,.45),var(--shadow)}
 :root[data-pal="logo"] .hero>small{color:#f5c542;opacity:1}
 :root[data-pal="logo"] .hrow small{color:#f5c542;opacity:1}
+.calcbtn{background:var(--page);border:1px solid var(--rule);border-radius:12px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--pen);padding:0;flex:none}
+.calcbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative}.hero-calc{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#fff}
+.cdisp{background:var(--page);border-radius:18px;padding:10px 16px 12px;text-align:right;min-height:104px;margin-bottom:10px}
+.cmem{font-size:.8rem;color:var(--pen);min-height:1.1em;font-weight:600}
+.cexp{color:var(--muted);font-size:1.05rem;min-height:1.5em;word-break:break-all}
+.cres{font-family:"Ruposhi","Tiro Bangla",serif;font-size:2.5rem;line-height:1.15;word-break:break-all}
+.chist{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;min-height:0}
+.chist button{background:var(--page);border:1px solid var(--rule);border-radius:14px;padding:3px 10px;font:inherit;font-size:.82rem;color:var(--muted);cursor:pointer}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.keys button{height:56px;border-radius:16px;border:1px solid var(--rule);background:var(--page);font:inherit;font-size:1.4rem;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.keys button:active{transform:scale(.96)}
+.keys .fn{font-size:1rem;color:var(--muted);background:var(--card)}
+.keys .op{background:var(--card);color:var(--pen);font-weight:700;font-size:1.6rem}
+.keys .eq{background:var(--pen);color:var(--onpen);border-color:var(--pen);font-weight:700;font-size:1.6rem}
 .fab{position:fixed;right:max(18px,calc(50% - 282px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:24;background:var(--pen);color:var(--onpen);border:0;border-radius:50%;width:58px;height:58px;padding:0;font:inherit;font-weight:400;font-size:2rem;line-height:1;box-shadow:0 10px 28px rgba(67,56,202,.38);cursor:pointer}
 .fab[hidden]{display:none}
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(10,14,30,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -145,7 +160,7 @@ header.top.compact>div{display:none}header.top.compact{justify-content:flex-end}
 <header class="top"><div style="display:flex;align-items:center;gap:12px"><img id="brandImg" class="brand" alt="হিসাবের খাতা" width="50" height="50"><div><small>ব্যক্তিগত হিসাব</small><h1>হিসাবের খাতা</h1></div></div><div class="mnav"><button type="button" class="x" id="mPrev" aria-label="আগের মাস">‹</button><select id="month" class="month" aria-label="মাস বাছাই"></select><button type="button" class="x" id="mNext" aria-label="পরের মাস">›</button></div></header>
 <div id="viewMain">
 <div id="bkWarn" hidden role="button" tabindex="0" style="cursor:pointer;background:var(--card);border:1px solid var(--out);border-radius:8px;padding:10px 12px;margin-bottom:12px"></div>
-<div class="hero"><small>এই মাসে বাকি আছে</small><div id="bal">৳ ০</div><div class="hrow"><div><small>জমা (সঞ্চয়)</small><b id="inc">৳ ০</b></div><div><small>খরচ</small><b id="exp">৳ ০</b></div></div></div>
+<div class="hero"><button type="button" class="calcbtn hero-calc" id="calcHero" aria-label="ক্যালকুলেটর" title="ক্যালকুলেটর"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></button><small>এই মাসে বাকি আছে</small><div id="bal">৳ ০</div><div class="hrow"><div><small>জমা (সঞ্চয়)</small><b id="inc">৳ ০</b></div><div><small>খরচ</small><b id="exp">৳ ০</b></div></div></div>
 <section class="slim"><div class="meter"><i id="mfill"></i></div><div class="empty" id="mtext">বাজেট বসালে কত খরচ করা যাবে তার হিসাব এখানে দেখাবে।</div><details class="flt"><summary>বাজেটের সীমা বদলান</summary><div class="bud"><label for="budget">সীমা ৳</label><input id="budget" type="text" inputmode="decimal" placeholder="যেমন: ২০০০০"></div></details></section>
 <section><h2>লেনদেন <small class="hint">লাইনে ট্যাপ করুন</small></h2><details class="flt"><summary>খুঁজুন ও ছাঁকুন</summary><input id="q" type="search" placeholder="এই মাসে খুঁজুন: নাম, বিবরণ, ক্যাটাগরি বা টাকা" style="margin-bottom:8px"><div class="grid" style="margin-bottom:8px"><select id="fType" aria-label="ধরন"><option value="all">সব ধরন</option><option value="inc">শুধু জমা</option><option value="exp">শুধু খরচ</option></select><select id="fCat" aria-label="ক্যাটাগরি"></select></div>
   <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="qAll" style="width:auto"> সব মাসে খুঁজুন</label>
@@ -278,7 +293,7 @@ header.top.compact>div{display:none}header.top.compact{justify-content:flex-end}
   </div>
   <div class="grid">
     <div class="calc">
-      <label for="amount">টাকা (হিসাবও লিখতে পারেন, যেমন ৫০০+২৫০×২)</label>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><label for="amount" style="margin:0">টাকা (হিসাবও লেখা যায়)</label><button type="button" class="calcbtn" id="calcIn" aria-label="ক্যালকুলেটর খুলুন" title="ক্যালকুলেটর"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></button></div>
       <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="১২০ + ৮০ × ৩">
       <div class="live" id="live" aria-live="polite"></div>
     </div>
@@ -308,6 +323,13 @@ header.top.compact>div{display:none}header.top.compact{justify-content:flex-end}
   <button class="btn alt" id="cancelEdit" type="button" hidden>এডিট বাতিল</button>
   <button class="btn alt" id="daymemo" type="button">এই তারিখের সব খরচের একটি মেমো</button>
   <div class="msg" id="err" role="alert"></div>
+</div></div>
+<div id="calc" class="sheet" style="z-index:48" hidden role="dialog" aria-modal="true" aria-label="ক্যালকুলেটর"><div class="sheetbox" style="max-width:420px">
+  <div class="sheethead"><h2>ক্যালকুলেটর</h2><button type="button" class="x" id="calcX" aria-label="বন্ধ করুন">✕</button></div>
+  <div class="cdisp"><div class="cmem" id="cmem"></div><div class="cexp" id="cexp"></div><div class="cres" id="cres">০</div></div>
+  <div class="chist" id="chist"></div>
+  <div class="keys" id="keys"><button type="button" class="fn" data-k="MC">MC</button><button type="button" class="fn" data-k="MR">MR</button><button type="button" class="fn" data-k="M-">M−</button><button type="button" class="fn" data-k="M+">M+</button><button type="button" class="fn" data-k="AC">AC</button><button type="button" class="fn" data-k="B">⌫</button><button type="button" class="fn" data-k="%">%</button><button type="button" class="op" data-k="/">÷</button><button type="button" class="" data-k="7">৭</button><button type="button" class="" data-k="8">৮</button><button type="button" class="" data-k="9">৯</button><button type="button" class="op" data-k="*">×</button><button type="button" class="" data-k="4">৪</button><button type="button" class="" data-k="5">৫</button><button type="button" class="" data-k="6">৬</button><button type="button" class="op" data-k="-">−</button><button type="button" class="" data-k="1">১</button><button type="button" class="" data-k="2">২</button><button type="button" class="" data-k="3">৩</button><button type="button" class="op" data-k="+">+</button><button type="button" class="" data-k="0">০</button><button type="button" class="" data-k="00">০০</button><button type="button" class="" data-k=".">.</button><button type="button" class="eq" data-k="=">=</button></div>
+  <button type="button" class="btn" id="cUse">এই টাকা দিয়ে এন্ট্রি লিখুন</button>
 </div></div>
 <div id="lock" class="memo" style="z-index:60;background:var(--cover);align-items:center" hidden role="dialog" aria-modal="true" aria-label="পিন লক"><div class="mbox"><h2>হিসাবের খাতা</h2><label for="lockIn">পিন দিন</label><input id="lockIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><button class="btn" id="lockGo" type="button">খুলুন</button><div class="msg" id="lockMsg" role="alert"></div></div></div>
 
@@ -1607,6 +1629,45 @@ header.top.compact>div{display:none}header.top.compact{justify-content:flex-end}
       else bmsg("এই ব্রাউজারে সরাসরি শেয়ার চালু নেই। 'ব্যাকআপ নামান' বাটন ব্যবহার করুন।");
     }catch(e){bmsg("শেয়ার করা গেল না।");}
   };
+  /* ক্যালকুলেটর */
+  var cx="",cMem=0,cHist=[],cLast=false;
+  function cShow(){
+    $("cexp").textContent=bd(cx.replace(/\*/g,"×").replace(/\//g,"÷").replace(/-/g,"−"));
+    var r=calc(cx);$("cres").textContent=cx?(isNaN(r)?"…":bn(r)):"০";
+    $("cmem").textContent=cMem?"স্মৃতিতে: "+bn(cMem):"";
+  }
+  function cNow(){var r=calc(cx);return isNaN(r)?0:r;}
+  function cHistRender(){$("chist").innerHTML=cHist.map(function(h,i){return '<button type="button" data-h="'+i+'">'+bd(h.e.replace(/\*/g,"×").replace(/\//g,"÷").replace(/-/g,"−")).slice(0,18)+' = '+bn(h.r)+'</button>';}).join("");}
+  function cPress(k){
+    if(k==="AC"){cx="";cLast=false;}
+    else if(k==="B"){cx=cx.slice(0,-1);cLast=false;}
+    else if(k==="="){var r=calc(cx);if(cx&&!isNaN(r)){if(/[+\-*/]/.test(cx.replace(/^-/,""))||/%|\//.test(cx)){cHist.unshift({e:cx,r:r});cHist=cHist.slice(0,5);cHistRender();}cx=String(r);cLast=true;}}
+    else if(k==="%"){var pm=cx.match(/^(.*[^+\-*\/(])([+\-])(\d+\.?\d*)$/);if(pm&&!isNaN(calc(pm[1]))){cx=pm[1]+pm[2]+"("+calc(pm[1])+"*"+pm[3]+"/100)";}else cx=cx.replace(/(\d+\.?\d*)$/,"($1/100)");}
+    else if(k==="MC"){cMem=0;}
+    else if(k==="M+"){cMem=Math.round((cMem+cNow())*100)/100;}
+    else if(k==="M-"){cMem=Math.round((cMem-cNow())*100)/100;}
+    else if(k==="MR"){if(cLast){cx="";cLast=false;}cx+=String(cMem);}
+    else if("+-*/".indexOf(k)>-1){if(!cx&&k!=="-")return;cx=cx.replace(/[+\-*/]$/,"")+k;cLast=false;}
+    else{if(cLast){cx="";cLast=false;}cx+=k;if(k==="."){var last=cx.split(/[+\-*/()]/).pop();if((last.match(/\./g)||[]).length>1)cx=cx.slice(0,-1);}}
+    cShow();
+  }
+  function calcOpen(){$("calc").hidden=false;cShow();cHistRender();}
+  function calcClose(){$("calc").hidden=true;}
+  $("calcHero").onclick=calcOpen;$("calcIn").onclick=calcOpen;$("calcX").onclick=calcClose;
+  $("calc").onclick=function(e){if(e.target===this)calcClose();};
+  $("keys").onclick=function(e){var b=e.target.closest("[data-k]");if(b)cPress(b.dataset.k);};
+  $("chist").onclick=function(e){var b=e.target.closest("[data-h]");if(!b)return;var h=cHist[+b.dataset.h];if(h){cx=String(h.r);cLast=true;cShow();}};
+  $("cUse").onclick=function(){
+    var r=cNow();if(!(r>0)){toast("আগে একটা হিসাব করুন");return;}
+    calcClose();$("amount").value=bd(r);$("amount").dispatchEvent(new Event("input"));openSheet();
+  };
+  document.addEventListener("keydown",function(e){
+    if($("calc").hidden)return;
+    var k=e.key;if(k==="Escape"){calcClose();return;}
+    var bi="০১২৩৪৫৬৭৮৯".indexOf(k);if(bi>-1)k=String(bi);
+    var m={"x":"*","X":"*","×":"*","÷":"/","Enter":"=","Backspace":"B",",":"."};if(m[k])k=m[k];
+    if(/^[0-9]$/.test(k)||".+-*/%=".indexOf(k)>-1&&k.length===1||k==="B"){e.preventDefault();cPress(k);}
+  });
   var mDup="",dEditId=null;
   $("fCat").innerHTML='<option value="all">সব ক্যাটাগরি</option>'+allCats.map(function(c){return "<option>"+c+"</option>"}).join("");
   $("fType").onchange=render;$("fCat").onchange=render;$("qAll").onchange=render;
